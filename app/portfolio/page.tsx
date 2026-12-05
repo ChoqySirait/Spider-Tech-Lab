@@ -94,17 +94,6 @@ export default function PortfolioPage() {
     },
     {
       id: 6,
-      title: "Upcoming Project #1",
-      category: "Fullstack & Systems",
-      description: "Architecture development and modeling for digital business information systems.",
-      fullDetail: "This slot is prepared for an upcoming system analysis project. It will encompass UML diagrams, database schema designs, and comprehensive user requirement specifications.",
-      impact: "Serves as an architectural blueprint for enterprise-scale information system development.",
-      image: "/Soon.jpg",
-      tags: ["UML", "Database Design", "System Architecture"],
-      linkType: "none",
-    },
-    {
-      id: 7,
       title: "SIFITE — Sistem Informasi Arsip Berkas Digital FITE",
       category: "Fullstack & Systems",
       description: "A centralized digital archive management system for FITE, supporting academic and operational documents through role-based access, public document verification, and document retention.",
