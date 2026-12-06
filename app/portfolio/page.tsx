@@ -4,12 +4,12 @@ import React, { useState, useRef } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
-import type { ProjectItem } from '@/types/portfolio';
-import { PORTFOLIO_PROJECTS } from '@/data/projects';
+import type { ProjectCategoryFilter, ProjectItem } from '@/types/portfolio';
+import { PORTFOLIO_PROJECTS, PROJECT_CATEGORIES } from '@/data/projects';
 
 export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeCategory, setActiveCategory] = useState<ProjectCategoryFilter>('All');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -18,8 +18,6 @@ export default function PortfolioPage() {
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
-
-  const categories = ['All', 'Cybersecurity & AI', 'UI/UX & Product Design', 'Fullstack & Systems'];
 
   const filteredProjects = activeCategory === 'All'
     ? PORTFOLIO_PROJECTS
@@ -66,7 +64,7 @@ export default function PortfolioPage() {
 
         {/* Filter Kategori */}
         <div className="flex flex-wrap gap-2 mb-6">
-          {categories.map((cat) => (
+          {PROJECT_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}

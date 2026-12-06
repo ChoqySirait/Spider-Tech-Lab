@@ -1,4 +1,12 @@
-import type { ProjectItem } from '@/types/portfolio';
+import type { ProjectCategoryFilter, ProjectItem } from '@/types/portfolio';
+
+/** Ordered category filter options for the portfolio page. */
+export const PROJECT_CATEGORIES: ProjectCategoryFilter[] = [
+  'All',
+  'Cybersecurity & AI',
+  'UI/UX & Product Design',
+  'Fullstack & Systems',
+];
 
 /** Ordered list of featured portfolio projects displayed on the portfolio page. */
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
