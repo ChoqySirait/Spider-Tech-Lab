@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -10,30 +10,75 @@ interface ThemeContextType {
   mounted: boolean;
 }
 
+const THEME_STORAGE_KEY = 'theme';
+const themeListeners = new Set<() => void>();
+
+function emitThemeChange() {
+  themeListeners.forEach((listener) => listener());
+}
+
+function subscribeToTheme(listener: () => void) {
+  themeListeners.add(listener);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY) {
+      listener();
+    }
+  };
+
+  window.addEventListener('storage', handleStorage);
+
+  return () => {
+    themeListeners.delete(listener);
+    window.removeEventListener('storage', handleStorage);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'light';
+}
+
+const subscribeNoop = () => () => {};
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
+
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    getMountedSnapshot,
+    getServerMountedSnapshot,
+  );
 
-  // Jalankan inisialisasi awal sekali saat komponen pertama kali mounted di browser
+  // Keep the root HTML element class synchronized with the active theme.
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme && (savedTheme === 'light' || savedTheme === 'dark')) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    } else {
-      document.documentElement.classList.toggle('dark', false);
-    }
-    setMounted(true);
-  }, []);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
-  // Fungsi toggle tema global
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('theme', nextTheme);
+    const nextTheme: Theme = theme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Ignore storage write failures in restricted browser environments.
+    }
     document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    emitThemeChange();
   };
 
   return (
