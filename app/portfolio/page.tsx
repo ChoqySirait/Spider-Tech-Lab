@@ -4,20 +4,7 @@ import React, { useState, useRef } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
-
-interface ProjectItem {
-  id: number;
-  title: string;
-  category: string;
-  description: string;
-  fullDetail: string;
-  impact: string;
-  image: string;
-  tags: string[];
-  linkType: 'github' | 'figma' | 'none';
-  githubUrl?: string;
-  figmaUrl?: string;
-}
+import type { ProjectItem } from '@/types/portfolio';
 
 export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
