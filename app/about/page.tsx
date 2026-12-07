@@ -3,9 +3,10 @@ import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import SectionBadge from '../components/SectionBadge';
+import type { TechStackCategory } from '@/types/about';
 
 export default function AboutPage() {
-  const techStacks = [
+  const techStacks: TechStackCategory[] = [
     { category: "Programming & Web", items: ["Java", "C", "JavaScript", "HTML5", "CSS3", "Next.js", "React", "Tailwind CSS", "Node"] },
     { category: "Design & Prototyping", items: ["Figma", "UI/UX Design", "Wireframing", "User Research", "Bizagi", "Adobe", "Capcut"] },
     { category: "Core Competencies", items: ["System Analysis", "Database Management", "Front-End", "BPMN"] },
