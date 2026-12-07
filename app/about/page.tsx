@@ -4,6 +4,7 @@ import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import SectionBadge from '../components/SectionBadge';
 import type { TechStackCategory } from '@/types/about';
+import { ABOUT_PROFILE } from '@/data/about';
 
 export default function AboutPage() {
   const techStacks: TechStackCategory[] = [
@@ -18,9 +19,9 @@ export default function AboutPage() {
 
       <ScrollReveal>
         <div className="mb-6">
-          <SectionBadge label="- About Me" className="mb-3" />
+          <SectionBadge label={ABOUT_PROFILE.badgeLabel} className="mb-3" />
           <h1 className="text-3xl sm:text-5xl font-black text-white mb-8 tracking-tight min-h-[50px]">
-            <TypewriterTitle text="Education & Career Focus" />
+            <TypewriterTitle text={ABOUT_PROFILE.pageTitle} />
           </h1>
         </div>
       </ScrollReveal>
@@ -30,25 +31,27 @@ export default function AboutPage() {
           <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-rose-600/20 to-blue-600/20 rounded-bl-full pointer-events-none"></div>
 
           <p className="text-slate-100 leading-relaxed text-base sm:text-lg font-bold">
-            I am an Information Systems student at <span className="text-rose-400 font-black underline decoration-rose-500/50">Del Institute of Technology (IT Del)</span> focusing on Data Management, System Analysis, Software Engineering, User Interface/User Experience (UI/UX) Design, and Business Process Analysis.
+            {ABOUT_PROFILE.educationPrefix}
+            <span className="text-rose-400 font-black underline decoration-rose-500/50">{ABOUT_PROFILE.institutionName}</span>
+            {ABOUT_PROFILE.educationSuffix}
           </p>
           
           <p className="text-slate-100 leading-relaxed text-base sm:text-lg font-bold">
-            Currently a 5th-semester student, I possess a strong curiosity regarding modern technology trends, career exploration, and building impactful digital solutions for society.
+            {ABOUT_PROFILE.bio}
           </p>
 
           <div className="pt-6 border-t border-rose-900/40 flex flex-wrap gap-4">
             <Link
-              href="/portfolio"
+              href={ABOUT_PROFILE.actions.primary.href}
               className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-200 border border-rose-400/30"
             >
-              View Portfolio
+              {ABOUT_PROFILE.actions.primary.label}
             </Link>
             <Link
-              href="/contact"
+              href={ABOUT_PROFILE.actions.secondary.href}
               className="bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-md"
             >
-              Contact Me
+              {ABOUT_PROFILE.actions.secondary.label}
             </Link>
           </div>
         </TiltCard>
