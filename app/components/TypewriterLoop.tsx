@@ -8,7 +8,11 @@ export default function TypewriterLoop({ text }: { text: string }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const typingSpeed = isDeleting ? 35 : 70;
+    const isAtEnd = !isDeleting && index === text.length;
+    const isAtStartAfterDelete = isDeleting && index === 0;
+
+    // Use a single timeout per transition so unmount always cancels any pending pause or tick.
+    const delay = isAtEnd ? 2500 : isAtStartAfterDelete ? 500 : isDeleting ? 35 : 70;
 
     const timer = setTimeout(() => {
       if (!isDeleting && index < text.length) {
@@ -17,14 +21,12 @@ export default function TypewriterLoop({ text }: { text: string }) {
       } else if (isDeleting && index > 0) {
         setDisplayedText((prev) => prev.slice(0, -1));
         setIndex((prev) => prev - 1);
-      } else if (!isDeleting && index === text.length) {
-        // Tahan selama 2.5 detik saat teks lengkap
-        setTimeout(() => setIsDeleting(true), 2500);
-      } else if (isDeleting && index === 0) {
-        // Jeda 0.5 detik sebelum mengetik ulang
+      } else if (isAtEnd) {
+        setIsDeleting(true);
+      } else if (isAtStartAfterDelete) {
         setIsDeleting(false);
       }
-    }, typingSpeed);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [index, isDeleting, text]);

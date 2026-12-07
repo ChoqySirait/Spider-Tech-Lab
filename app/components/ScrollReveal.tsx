@@ -13,25 +13,25 @@ export default function ScrollReveal({ children, delayClass = '', className = ''
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-  const currentRef = ref.current;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        if (currentRef) observer.unobserve(currentRef);
-      }
-    },
-    { threshold: 0.15 }
-  );
+    const currentRef = ref.current;
+    if (!currentRef) return;
 
-  if (currentRef) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
     observer.observe(currentRef);
-  }
 
-  return () => {
-    if (currentRef) observer.unobserve(currentRef);
-  };
-}, []);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div
