@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SpiderTerminal from './SpiderTerminal';
@@ -13,17 +13,41 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [ripples, setRipples] = useState<Array<{ x: number; y: number; id: number }>>([]);
 
-  // Posisi Custom Cursor Ring
-  const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
-  const [cursorVisible, setCursorVisible] = useState(false);
+  // Custom cursor ring updated via ref + rAF to avoid re-rendering ClientShell on mousemove
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const rippleTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
-      if (!cursorVisible) setCursorVisible(true);
+    let rafId: number | null = null;
+    let latestX = -100;
+    let latestY = -100;
+
+    const updateCursorPosition = () => {
+      rafId = null;
+      if (cursorRef.current) {
+        cursorRef.current.style.left = `${latestX}px`;
+        cursorRef.current.style.top = `${latestY}px`;
+        cursorRef.current.style.opacity = '1';
+      }
     };
 
-    const handleMouseLeave = () => setCursorVisible(false);
+    const handleMouseMove = (e: MouseEvent) => {
+      latestX = e.clientX;
+      latestY = e.clientY;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateCursorPosition);
+      }
+    };
+
+    const handleMouseLeave = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (cursorRef.current) {
+        cursorRef.current.style.opacity = '0';
+      }
+    };
 
     window.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseleave', handleMouseLeave);
@@ -31,8 +55,19 @@ export default function ClientShell({ children }: { children: React.ReactNode })
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
-  }, [cursorVisible]);
+  }, []);
+
+  useEffect(() => {
+    const timers = rippleTimersRef.current;
+    return () => {
+      timers.forEach((timerId) => clearTimeout(timerId));
+      timers.clear();
+    };
+  }, []);
 
   const navItems = [
     { name: 'HOME', path: '/' },
@@ -50,27 +85,29 @@ export default function ClientShell({ children }: { children: React.ReactNode })
       id: Date.now(),
     };
     setRipples((prev) => [...prev, newRipple]);
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
+      rippleTimersRef.current.delete(timerId);
       setRipples((prev) => prev.filter((r) => r.id !== newRipple.id));
     }, 500);
+    rippleTimersRef.current.add(timerId);
   };
 
   return (
     <div onClick={handleGlobalClick} className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-web-grid">
       
       {/* Interactive Custom Cursor Following Ring (Spider-Sense Circle) */}
-      {cursorVisible && (
-        <div
-          className="pointer-events-none fixed z-50 rounded-full border-2 border-rose-500/80 dark:border-slate-300/80 bg-rose-500/10 dark:bg-slate-300/10 transition-transform duration-75 ease-out shadow-lg shadow-rose-500/20 hidden md:block"
-          style={{
-            width: '38px',
-            height: '38px',
-            left: `${cursorPos.x}px`,
-            top: `${cursorPos.y}px`,
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
-      )}
+      <div
+        ref={cursorRef}
+        className="pointer-events-none fixed z-50 rounded-full border-2 border-rose-500/80 dark:border-slate-300/80 bg-rose-500/10 dark:bg-slate-300/10 transition-transform duration-75 ease-out shadow-lg shadow-rose-500/20 hidden md:block"
+        style={{
+          width: '38px',
+          height: '38px',
+          left: '-100px',
+          top: '-100px',
+          opacity: 0,
+          transform: 'translate(-50%, -50%)',
+        }}
+      />
 
       {/* Efek Klik Ripple */}
       {ripples.map((r) => (
