@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
+import { EXPERIENCES } from '@/data/experiences';
 
 export default function ResumePage() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -14,37 +15,6 @@ export default function ResumePage() {
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
-
-  const experiences = [
-    {
-      period: "FEB 2026 - PRESENT",
-      role: "Member of Student Consultative Assembly",
-      organization: "Student Consultative Assembly (MPM)",
-      institution: "Del Institute of Technology",
-      description: "Actively representing student aspirations, supervising the Student Executive Board (BEM), and contributing to institutional-level student organization policies."
-    },
-    {
-      period: "AUG 2025 - MAY 2026",
-      role: "Peer Mentor (Freshmen Advisory)",
-      organization: "Campus Mentorship Program",
-      institution: "Del Institute of Technology",
-      description: "Guiding and mentoring freshmen through academic transition, character building, and dormitory life within the IT Del environment."
-    },
-    {
-      period: "2024 - PRESENT",
-      role: "Active Member of Del Programming",
-      organization: "DELPRO (Student Activity Unit)",
-      institution: "Del Institute of Technology",
-      description: "Studying structured programming (Java, C, JS) and participating actively in departmental organization activities."
-    },
-    {
-      period: "2025 - 2026",
-      role: "Active Member of Del Data Science",
-      organization: "Student Activity Unit",
-      institution: "Del Institute of Technology",
-      description: "Studying Python, database structures, and data analysis fundamentals."
-    }
-  ];
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-8 relative overflow-hidden">
@@ -92,7 +62,7 @@ export default function ResumePage() {
           ref={scrollContainerRef}
           className="flex space-x-6 overflow-x-auto pb-8 pt-2 no-scrollbar snap-x snap-mandatory"
         >
-          {experiences.map((exp, index) => (
+          {EXPERIENCES.map((exp, index) => (
             <TiltCard 
               key={index}
               className="flex-none w-[310px] sm:w-[370px] snap-start bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] backdrop-blur-md p-8 rounded-3xl border-2 border-rose-500/50 dark:border-slate-800 shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
