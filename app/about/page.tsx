@@ -3,16 +3,9 @@ import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import SectionBadge from '../components/SectionBadge';
-import type { TechStackCategory } from '@/types/about';
-import { ABOUT_PROFILE } from '@/data/about';
+import { ABOUT_PROFILE, TECH_STACKS } from '@/data/about';
 
 export default function AboutPage() {
-  const techStacks: TechStackCategory[] = [
-    { category: "Programming & Web", items: ["Java", "C", "JavaScript", "HTML5", "CSS3", "Next.js", "React", "Tailwind CSS", "Node"] },
-    { category: "Design & Prototyping", items: ["Figma", "UI/UX Design", "Wireframing", "User Research", "Bizagi", "Adobe", "Capcut"] },
-    { category: "Core Competencies", items: ["System Analysis", "Database Management", "Front-End", "BPMN"] },
-  ];
-
   return (
     <main className="max-w-4xl mx-auto px-6 py-8 relative overflow-hidden">
       <div className="absolute top-10 left-0 w-96 h-96 bg-gradient-to-tr from-rose-600/20 via-blue-600/20 dark:via-slate-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -65,7 +58,7 @@ export default function AboutPage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {techStacks.map((stack, idx) => (
+            {TECH_STACKS.map((stack, idx) => (
               <TiltCard key={idx} className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] p-6 rounded-2xl border-2 border-rose-500/50 dark:border-slate-800 shadow-xl hover:border-blue-400 transition-all duration-300">
                 <h3 className="text-xs font-black uppercase tracking-wider text-rose-400 mb-4 font-mono">{stack.category}</h3>
                 <div className="flex flex-wrap gap-2">

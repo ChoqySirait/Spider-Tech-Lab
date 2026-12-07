@@ -1,4 +1,4 @@
-import type { AboutProfile } from '@/types/about';
+import type { AboutProfile, TechStackCategory } from '@/types/about';
 
 /** Static profile and education summary displayed on the About page. */
 export const ABOUT_PROFILE: AboutProfile = {
@@ -20,3 +20,19 @@ export const ABOUT_PROFILE: AboutProfile = {
     },
   },
 };
+
+/** Ordered technical skill and tool categories displayed on the About page. */
+export const TECH_STACKS: TechStackCategory[] = [
+  {
+    category: 'Programming & Web',
+    items: ['Java', 'C', 'JavaScript', 'HTML5', 'CSS3', 'Next.js', 'React', 'Tailwind CSS', 'Node'],
+  },
+  {
+    category: 'Design & Prototyping',
+    items: ['Figma', 'UI/UX Design', 'Wireframing', 'User Research', 'Bizagi', 'Adobe', 'Capcut'],
+  },
+  {
+    category: 'Core Competencies',
+    items: ['System Analysis', 'Database Management', 'Front-End', 'BPMN'],
+  },
+];
