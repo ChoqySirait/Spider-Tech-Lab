@@ -10,7 +10,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     credentialId: "DICODING-JS-2026",
     description: "Validated proficiency in core JavaScript ES6+, asynchronous programming, object-oriented principles, and clean code standards.",
     skills: ["JavaScript ES6+", "Async/Await", "OOP", "Data Structures"],
-    verifyUrl: "https://www.dicoding.com",
+    verifyUrl: "https://www.dicoding.com/certificates/1OP8R6R6VZQK",
   },
   {
     id: 2,
