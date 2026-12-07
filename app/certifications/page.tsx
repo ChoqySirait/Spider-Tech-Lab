@@ -4,50 +4,9 @@ import React from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
-
-interface CertificationItem {
-  id: number;
-  title: string;
-  issuer: string;
-  date: string;
-  credentialId?: string;
-  description: string;
-  skills: string[];
-  verifyUrl?: string;
-}
+import { CERTIFICATIONS } from '@/data/certifications';
 
 export default function CertificationsPage() {
-  const certifications: CertificationItem[] = [
-    {
-      id: 1,
-      title: "JavaScript Programming Certification",
-      issuer: "Dicoding Indonesia",
-      date: "Feb 2026",
-      credentialId: "DICODING-JS-2026",
-      description: "Validated proficiency in core JavaScript ES6+, asynchronous programming, object-oriented principles, and clean code standards.",
-      skills: ["JavaScript ES6+", "Async/Await", "OOP", "Data Structures"],
-      verifyUrl: "https://www.dicoding.com",
-    },
-    {
-      id: 2,
-      title: "Advanced SQL & Database Security",
-      issuer: "Del Institute of Technology (Academic Lab)",
-      date: "Sep 2026",
-      credentialId: "ITDEL-SQL-2026",
-      description: "Demonstrated advanced mastery in SQL Server triggers, stored procedures, JSON snapshots, and transactional database integrity.",
-      skills: ["SQL Server", "Database Triggers", "Stored Procedures", "Data Security"],
-    },
-    {
-      id: 3,
-      title: "Network Packet Inspection & Analysis",
-      issuer: "Cybersecurity Practical Course",
-      date: "May 2026",
-      credentialId: "CYBER-WIRE-2026",
-      description: "Hands-on analysis of network traffic, HTTP/TCP protocol inspection, malware traffic triage, and Wireshark forensic packet capturing.",
-      skills: ["Wireshark", "Packet Analysis", "HTTP/TCP Protocols", "Traffic Forensics"],
-    },
-  ];
-
   return (
     <main className="max-w-6xl mx-auto px-6 py-8 relative overflow-hidden">
       <div className="absolute top-10 left-10 w-96 h-96 bg-gradient-to-tr from-rose-600/20 via-blue-600/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -71,7 +30,7 @@ export default function CertificationsPage() {
       {/* Grid Sertifikasi */}
       <ScrollReveal delayClass="delay-100">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert) => (
+          {CERTIFICATIONS.map((cert) => (
             <TiltCard
               key={cert.id}
               className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] backdrop-blur-md p-7 rounded-3xl border-2 border-rose-500/50 dark:border-slate-800 shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group"
