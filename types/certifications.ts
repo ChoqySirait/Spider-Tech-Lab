@@ -4,7 +4,8 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
-  credentialId?: string;
+  credentialId: string;
+  image?: string;
   description: string;
   skills: string[];
   verifyUrl?: string;
