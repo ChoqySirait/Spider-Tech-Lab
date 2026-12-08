@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React from 'react';
-import ScrollReveal from '../components/ScrollReveal';
-import TiltCard from '../components/TiltCard';
-import TypewriterTitle from '../components/TypewriterTitle';
-import { CERTIFICATIONS } from '@/data/certifications';
+import React from "react";
+import ScrollReveal from "../components/ScrollReveal";
+import TiltCard from "../components/TiltCard";
+import TypewriterTitle from "../components/TypewriterTitle";
+import { CERTIFICATIONS } from "@/data/certifications";
 
 export default function CertificationsPage() {
   return (
@@ -43,11 +43,28 @@ export default function CertificationsPage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                 </div>
 
+                {cert.image && (
+                  <a
+                    href={cert.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mb-4 overflow-hidden rounded-2xl border border-rose-500/40 bg-[#080C16]"
+                  >
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-44 object-cover object-top hover:scale-105 transition-transform duration-300"
+                    />
+                  </a>
+                )}
+
                 <h2 className="text-lg font-black text-white mb-1 group-hover:text-rose-400 transition-colors">
                   {cert.title}
                 </h2>
 
-                <p className="text-xs font-black text-rose-300 mb-3">{cert.issuer}</p>
+                <p className="text-xs font-black text-rose-300 mb-3">
+                  {cert.issuer}
+                </p>
 
                 <p className="text-slate-200 text-xs sm:text-sm font-bold leading-relaxed mb-4">
                   {cert.description}
@@ -55,7 +72,10 @@ export default function CertificationsPage() {
 
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {cert.skills.map((skill, idx) => (
-                    <span key={idx} className="text-[10px] font-extrabold bg-[#172033] text-white px-2.5 py-1 rounded-md font-mono border border-rose-500/30">
+                    <span
+                      key={idx}
+                      className="text-[10px] font-extrabold bg-[#172033] text-white px-2.5 py-1 rounded-md font-mono border border-rose-500/30"
+                    >
                       #{skill}
                     </span>
                   ))}
