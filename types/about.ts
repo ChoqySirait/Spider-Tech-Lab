@@ -2,6 +2,7 @@
 export interface AboutActionLink {
   label: string;
   href: string;
+  isExternal?: boolean;
 }
 
 /** Static profile and education summary displayed on the About page. */

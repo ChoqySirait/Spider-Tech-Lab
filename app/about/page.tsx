@@ -40,12 +40,23 @@ export default function AboutPage() {
             >
               {ABOUT_PROFILE.actions.primary.label}
             </Link>
-            <Link
-              href={ABOUT_PROFILE.actions.secondary.href}
-              className="bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-md"
-            >
-              {ABOUT_PROFILE.actions.secondary.label}
-            </Link>
+            {ABOUT_PROFILE.actions.secondary.isExternal ? (
+              <a
+                href={ABOUT_PROFILE.actions.secondary.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-md"
+              >
+                {ABOUT_PROFILE.actions.secondary.label}
+              </a>
+            ) : (
+              <Link
+                href={ABOUT_PROFILE.actions.secondary.href}
+                className="bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-md"
+              >
+                {ABOUT_PROFILE.actions.secondary.label}
+              </Link>
+            )}
           </div>
         </TiltCard>
       </ScrollReveal>

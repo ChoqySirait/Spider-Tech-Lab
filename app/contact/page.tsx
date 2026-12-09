@@ -6,9 +6,10 @@ import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import SpiderImage from '../components/SpiderImage';
 import SectionBadge from '../components/SectionBadge';
+import { CONTACT_EMAIL, createWhatsAppUrl } from '@/lib/contact';
 
 export default function ContactPage() {
-  const email = "choqypenandasirait@gmail.com";
+  const email = CONTACT_EMAIL;
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', subject: '', message: '' });
 
@@ -20,11 +21,13 @@ export default function ContactPage() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(
-      formData.subject || 'Inquiry from Portfolio Website'
-    )}&body=${encodeURIComponent(`Name: ${formData.name}\n\nMessage:\n${formData.message}`)}`;
-    
-    window.open(mailtoLink, '_blank');
+    const name = formData.name.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+    if (!name || !subject || !message) return;
+
+    const whatsappMessage = `Name: ${name}\n\nSubject: ${subject}\n\nMessage:\n${message}`;
+    window.open(createWhatsAppUrl(whatsappMessage), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -50,38 +53,50 @@ export default function ContactPage() {
 
               <form onSubmit={handleFormSubmit} className="space-y-4 mb-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <input
-                    type="text"
-                    placeholder="Full Name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors font-bold shadow-inner"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Subject / Topic"
-                    required
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors font-bold shadow-inner"
-                  />
+                  <div>
+                    <label htmlFor="contact-name" className="sr-only">Full Name</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      placeholder="Full Name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors font-bold shadow-inner"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-subject" className="sr-only">Subject / Topic</label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      placeholder="Subject / Topic"
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors font-bold shadow-inner"
+                    />
+                  </div>
                 </div>
-                <textarea
-                  placeholder="Write your message here..."
-                  rows={3}
-                  required
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors resize-none font-bold shadow-inner"
-                ></textarea>
+                <div>
+                  <label htmlFor="contact-message" className="sr-only">Message</label>
+                  <textarea
+                    id="contact-message"
+                    placeholder="Write your message here..."
+                    rows={3}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-[#111B2E] dark:bg-slate-900 border-2 border-rose-500/40 dark:border-slate-700 focus:border-rose-500 rounded-xl px-4 py-3.5 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors resize-none font-bold shadow-inner"
+                  ></textarea>
+                </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <button
                     type="submit"
                     className="w-full sm:w-auto bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg shadow-rose-600/50 hover:shadow-rose-500/80 transition-all duration-200 cursor-pointer border border-rose-400/40"
                   >
-                    Send Message
+                    Continue to WhatsApp
                   </button>
 
                   <button

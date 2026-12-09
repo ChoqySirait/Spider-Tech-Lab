@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import ScrollReveal from './components/ScrollReveal';
 import TypewriterLoop from './components/TypewriterLoop';
 import SpiderImage from './components/SpiderImage';
 import SectionBadge from './components/SectionBadge';
+import { createWhatsAppUrl } from '@/lib/contact';
 
 export default function HomePage() {
   const mainSkills = ["System Analysis", "UI/UX Design", "Java & Web Dev", "Database Management"];
@@ -65,12 +65,14 @@ export default function HomePage() {
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 </a>
                 
-                <Link
-                  href="/contact"
+                <a
+                  href={createWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto bg-[#0E1628] dark:bg-[#09090E] hover:bg-slate-800 border-2 border-rose-500/60 dark:border-slate-700 hover:border-blue-400 text-white font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95 text-center shadow-lg shadow-blue-950/50 dark:shadow-none"
                 >
                   CONTACT ME
-                </Link>
+                </a>
               </div>
             </ScrollReveal>
 

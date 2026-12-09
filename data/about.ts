@@ -1,4 +1,5 @@
 import type { AboutProfile, TechStackCategory } from '@/types/about';
+import { createWhatsAppUrl } from '@/lib/contact';
 
 /** Static profile and education summary displayed on the About page. */
 export const ABOUT_PROFILE: AboutProfile = {
@@ -16,7 +17,8 @@ export const ABOUT_PROFILE: AboutProfile = {
     },
     secondary: {
       label: 'Contact Me',
-      href: '/contact',
+      href: createWhatsAppUrl(),
+      isExternal: true,
     },
   },
 };
