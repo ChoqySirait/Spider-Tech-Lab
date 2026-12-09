@@ -1,12 +1,75 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import ScrollReveal from "../components/ScrollReveal";
 import TiltCard from "../components/TiltCard";
 import TypewriterTitle from "../components/TypewriterTitle";
 import { CERTIFICATIONS } from "@/data/certifications";
+import type { CertificationItem } from "@/types/certifications";
 
 export default function CertificationsPage() {
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
+    null,
+  );
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const openModal = (
+    cert: CertificationItem,
+    trigger: HTMLButtonElement,
+  ) => {
+    triggerRef.current = trigger;
+    setSelectedCert(cert);
+  };
+
+  const closeModal = () => {
+    setSelectedCert(null);
+  };
+
+  useEffect(() => {
+    if (!selectedCert) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSelectedCert(null);
+        return;
+      }
+
+      if (event.key === "Tab" && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      triggerRef.current?.focus();
+    };
+  }, [selectedCert]);
+
   return (
     <main className="max-w-6xl mx-auto px-6 py-8 relative overflow-hidden">
       <div className="absolute top-10 left-10 w-96 h-96 bg-gradient-to-tr from-rose-600/20 via-blue-600/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -42,21 +105,6 @@ export default function CertificationsPage() {
                   </span>
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                 </div>
-
-                {cert.image && (
-                  <a
-                    href={cert.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block mb-4 overflow-hidden rounded-2xl border border-rose-500/40 bg-[#080C16] aspect-[4/3]"
-                  >
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </a>
-                )}
 
                 <h2 className="text-lg font-black text-white mb-1 group-hover:text-rose-400 transition-colors">
                   {cert.title}
@@ -94,14 +142,13 @@ export default function CertificationsPage() {
                 )}
                 <div className="flex items-center gap-3 ml-auto">
                   {cert.image && (
-                    <a
-                      href={cert.image}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-black text-blue-300 hover:text-rose-400 transition-colors underline"
+                    <button
+                      type="button"
+                      onClick={(e) => openModal(cert, e.currentTarget)}
+                      className="text-xs font-black text-blue-300 hover:text-rose-400 transition-colors underline cursor-pointer"
                     >
                       View Certificate
-                    </a>
+                    </button>
                   )}
                   {cert.verifyUrl && (
                     <a
@@ -119,6 +166,57 @@ export default function CertificationsPage() {
           ))}
         </div>
       </ScrollReveal>
+
+      {/* Certificate Preview Modal */}
+      {selectedCert && selectedCert.image && (
+        <div
+          onClick={closeModal}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm"
+        >
+          <div
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] border-2 border-rose-500/70 dark:border-slate-700 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-rose-900/40 dark:border-slate-800">
+              <div className="min-w-0">
+                <h2
+                  id="certificate-modal-title"
+                  className="text-sm sm:text-base font-black text-white truncate"
+                >
+                  {selectedCert.title}
+                </h2>
+                <p className="text-[11px] font-bold text-rose-300 dark:text-slate-300 truncate">
+                  {selectedCert.issuer} • {selectedCert.date}
+                </p>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeModal}
+                aria-label="Close certificate preview"
+                className="shrink-0 w-9 h-9 rounded-full bg-rose-600 hover:bg-rose-500 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-black text-sm flex items-center justify-center transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6 bg-[#080C16] flex items-center justify-center overflow-auto">
+              <Image
+                src={selectedCert.image}
+                alt={selectedCert.title}
+                width={1600}
+                height={1200}
+                unoptimized
+                className="w-auto h-auto max-w-full max-h-[72vh] object-contain rounded-xl"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
