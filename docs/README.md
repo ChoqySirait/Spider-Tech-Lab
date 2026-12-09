@@ -76,6 +76,8 @@ Spider-Tech-Lab/
 │   ├── certifications.ts         # CERTIFICATIONS
 │   ├── experiences.ts            # EXPERIENCES
 │   └── projects.ts               # PROJECT_CATEGORIES and PORTFOLIO_PROJECTS
+├── lib/
+│   └── contact.ts                # Centralized WhatsApp & email contact helpers
 ├── types/
 │   ├── about.ts                  # AboutActionLink, AboutProfile, TechStackCategory
 │   ├── certifications.ts         # CertificationItem
@@ -109,7 +111,8 @@ Static portfolio content has been separated from page rendering components acros
 
 - **Official Project Name**: `SIFITE — Sistem Informasi Arsip Berkas Digital FITE`
 - **Portfolio Position**: Project ID `6` in `data/projects.ts` (replaced the former `Upcoming Project #1` placeholder).
-- **Cover Asset**: `public/SIFITE-cover.svg` (custom SVG cover illustration in the Spider-Tech Lab crimson/navy/blue palette, explicitly labeled `COVER ILLUSTRATION`).
+- **Cover Asset**: `public/SIFITE.png` (and `public/SIFITE-cover.svg` in `public/`).
+- **Technology Discrepancy (Unresolved)**: `data/projects.ts` lists `MySQL 8` and `Google Cloud Storage`, whereas `public/CV_Choqy_Pananda_Sirait.pdf` lists `SQLite` for SIFITE. Neither source was altered; awaiting owner confirmation from the live SIFITE repository configuration.
 - **Repository**: https://github.com/ImmanuelTambunan/Sistem-Manejemen-File-FITE/tree/feat/testing-ci
 - **Project Context**: Collaborative group project for the *Pemrograman dan Pengujian Aplikasi Web* course at Institut Teknologi Del, targeting Fakultas Informatika dan Teknik Elektro (FITE: Informatika, Sistem Informasi, Teknik Elektro). Responsibilities were shared evenly among team members across coding, documentation, and testing; no single member independently developed the entire system.
 - **Capabilities & Stack**: Centralized digital document management, upload/file management, RBAC across six roles (`Super Admin`, `Dekan`, `BAAK`, `Kaprodi`, `Dosen`, `Mahasiswa`), public document submission and verification, search, retention/scheduled cleanup, and admin dashboards. Built with Go REST API, Next.js 14 App Router, TypeScript, MySQL 8, Google Cloud Storage, JWT/bcrypt, background workers, Playwright, and GitHub Actions (testing scope covering authentication, upload, search, verification, deletion, and retention).
@@ -118,10 +121,20 @@ Static portfolio content has been separated from page rendering components acros
 
 ## 6. Certifications
 
-- **Data Source**: `data/certifications.ts` (typed by `types/certifications.ts`) and rendered by `app/certifications/page.tsx`.
-- **Verified JavaScript Certificate URL**: `https://www.dicoding.com/certificates/1OP8R6R6VZQK` (updated on the `JavaScript Programming Certification` entry, opening in a new tab with `rel="noopener noreferrer"`).
-- **Certificate Images**: The original certificate image could not be retrieved directly as a verified public image asset; no fabricated or placeholder image was added. The owner will supply authentic certificate images in a future content update pass.
-- **Content Verification Note**: Existing dates (`Feb 2026`, `Sep 2026`, `May 2026`) and credential IDs (`DICODING-JS-2026`, `ITDEL-SQL-2026`, `CYBER-WIRE-2026`) were preserved as-is and remain pending owner verification.
+- **Data Source**: `data/certifications.ts` (typed by `types/certifications.ts`) and rendered by `app/certifications/page.tsx` using a responsive 1/2/3-column grid with `object-contain` (`aspect-[4/3]`) previews.
+- **Verified JavaScript Certificate**: `JavaScript Programming Certification` (Dicoding Indonesia, `Feb 2026`, ID `1OP8R6R6VZQK`) links to `https://www.dicoding.com/certificates/1OP8R6R6VZQK` with `Verify Credential`. Original certificate image is pending owner-provided asset.
+- **Student Leadership Program**: `Student Leadership Program` (Institut Teknologi Del, `Oct 2026`, ID `078.04/ITDel/WR1/Adm/X/26`, preview `/Sertifikatasuh.jpeg`) with `View Certificate`. Kept distinct from the `Student Mentor – Abang Asuh Program` experience in `data/experiences.ts`.
+- **Artificial Intelligence & Christian Faith Seminar**: `Artificial Intelligence & Christian Faith Seminar` (Institut Teknologi Del & PT Epsindo Prima Solusi, `Nov 2026`, preview `/Sertifikatepsindo.jpg`, no credential ID) with `View Certificate`.
+- **Entries Pending Owner Verification**: `Advanced SQL & Database Security` (`ITDEL-SQL-2026`, `Sep 2026`) and `Network Packet Inspection & Analysis` (`CYBER-WIRE-2026`, `May 2026`) currently have no certificate image or external verification URL; the generic `Verified Academic` fallback badge was removed.
+
+## 6B. Contact & Content Synchronization
+
+- **WhatsApp Contact Integration (`lib/contact.ts`)**: Centralized `WHATSAPP_NUMBER` (`6282175305291`), `CONTACT_EMAIL` (`choqypenandasirait@gmail.com`), and `createWhatsAppUrl(message)` (`https://wa.me/6282175305291?text=...`).
+  - Homepage `CONTACT ME` (`app/page.tsx`) and About `Contact Me` (`data/about.ts` / `app/about/page.tsx`) open WhatsApp in a new tab; homepage `EMAIL` link remains preserved.
+  - Contact form (`app/contact/page.tsx`) validates required fields and opens WhatsApp with formatted `Name`, `Subject`, and `Message` (`Continue to WhatsApp`), while keeping `Copy Email`.
+- **Resume & About Synchronization (`public/CV_Choqy_Pananda_Sirait.pdf`)**:
+  - Updated `data/experiences.ts` to match CV roles, periods, and descriptions (`MPM`, `Student Mentor – Abang Asuh Program`, `DELPRO`, `Del Data Science Club`) and fixed `- My Experiance` → `- My Experience` in `app/resume/page.tsx`.
+  - Updated `data/about.ts` with 5th-semester Bachelor of Information Systems, GPA `3.42 / 4.00`, and CV-aligned skill categories (`Programming Languages`, `Frameworks, Databases & Tools` including `Tailwind CSS`, `System Analysis & Design`, `Core Concepts`).
 
 ---
 
@@ -161,6 +174,13 @@ Verified commits on `main` (prior to this handoff commit):
 - `7c3f8fa` — `perf(components): optimize custom cursor interactions` (Ref + `requestAnimationFrame` cursor updates and ripple timer cleanup in `ClientShell.tsx`)
 - `99ce028` — `perf(components): optimize TiltCard interactions` (Ref + `requestAnimationFrame` tilt/glare updates and zero-size bounds guard in `TiltCard.tsx`)
 - `d1d43ce` — `fix(components): improve animation lifecycle cleanup` (`observer.disconnect()` in `ScrollReveal.tsx` and single-timer transition in `TypewriterLoop.tsx`)
+- `aceeea2` — `docs(project): add comprehensive project handoff README` (Created `docs/README.md`)
+- `d6d7b9e` — `Fix : Fill in Missing Data` (Updated `data/projects.ts` and added `public/SIFITE.png`, `public/Sertifikatasuh.jpeg`)
+- `2995381` — `Docs : Renew Cv and Certificate` (Updated `public/CV_Choqy_Pananda_Sirait.pdf`, `app/certifications/page.tsx`, `data/certifications.ts`, added `public/Sertifikatepsindo.jpg`)
+- `0e62ea0` — `Fix: add image property to CertificationItem type` (Added optional `image` field to `types/certifications.ts`)
+- `fb68525` — `feat(contact): route contact actions to WhatsApp` (Created `lib/contact.ts` and routed Homepage, About, and Contact form actions to WhatsApp)
+- `d4dc8c4` — `feat(certifications): improve certificate previews and evidence links` (Updated certification records, `object-contain` previews, `View Certificate` / `Verify Credential` actions)
+- `00459a4` — `fix(content): align resume and skills with current CV` (Synchronized `data/experiences.ts`, `app/resume/page.tsx`, and `data/about.ts` with the latest CV)
 
 ---
 
@@ -171,7 +191,7 @@ Verified commits on `main` (prior to this handoff commit):
 - **Shared Component Audit Decisions**:
   - **Refactored**: `ClientShell.tsx` (eliminated per-mousemove React re-renders via `cursorRef` + `rAF` and tracked ripple timeouts for unmount cleanup), `TiltCard.tsx` (eliminated per-mousemove React re-renders via `cardRef`/`glareRef` + `rAF` and added zero-dimension guard), `ScrollReveal.tsx` (switched to `observer.disconnect()`), `TypewriterLoop.tsx` (replaced uncleaned nested `setTimeout` with a single-timer state transition).
   - **Left Unchanged**: `TypewriterTitle.tsx` (already cleans up both timers cleanly), `SectionBadge.tsx` (minimal stateless UI), `SpiderImage.tsx` (intentionally keeps `<img>` until dedicated image optimization phase), `SpiderTerminal.tsx` (clean command switch and modal lifecycle).
-- **Remaining Lint Warnings**: 3 pre-existing `@next/next/no-img-element` warnings (`1` in `app/components/SpiderImage.tsx`, `2` in `app/portfolio/page.tsx`).
+- **Remaining Lint Warnings**: 4 `@next/next/no-img-element` warnings (`1` in `app/components/SpiderImage.tsx`, `2` in `app/portfolio/page.tsx`, `1` in `app/certifications/page.tsx`).
 
 ---
 

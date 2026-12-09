@@ -1,8 +1,8 @@
 # 🕸️ Spider-Tech Lab // Personal Web Portfolio
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
 ![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel)
 ![Status](https://img.shields.io/badge/Status-Active_Development-emerald?style=for-the-badge)
 
@@ -33,7 +33,7 @@ A high-performance, modern personal web portfolio engineered with Next.js App Ro
 
 ## 🛠️ Tech Stack & Architecture
 
-- **Core Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Core Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict Typing)
 - **Styling & Design**: [Tailwind CSS](https://tailwindcss.com/) with CSS Custom Variables & Webkit Blending
 - **Component Architecture**: Client-Side Shell Architecture (`ClientShell`), Custom Hooks for Theme Management, and Modular UI Cards
