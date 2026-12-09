@@ -7,7 +7,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: "JavaScript Programming Certification",
     issuer: "Dicoding Indonesia",
     date: "Feb 2026",
-    credentialId: "DICODING-JS-2026",
+    credentialId: "1OP8R6R6VZQK",
     description:
       "Validated proficiency in core JavaScript ES6+, asynchronous programming, object-oriented principles, and clean code standards.",
     skills: ["JavaScript ES6+", "Async/Await", "OOP", "Data Structures"],
@@ -43,16 +43,25 @@ export const CERTIFICATIONS: CertificationItem[] = [
       "Traffic Forensics",
     ],
   },
-
   {
     id: 4,
-    title: "Student Mentor – Abang Asuh Program",
+    title: "Student Leadership Program",
     issuer: "Institut Teknologi Del",
-    date: "June 2026",
-    credentialId: "ITDEL-AA-2026",
+    date: "Oct 2026",
+    credentialId: "078.04/ITDel/WR1/Adm/X/26",
     image: "/Sertifikatasuh.jpeg",
     description:
-      "Mentored first-year students across academic and non-academic aspects over two semesters (August 2025 – June 2026), guiding their adaptation to university life.",
-    skills: ["Mentoring", "Leadership", "Communication", "Adaptability"],
+      "A certificate of appreciation for participation in the Student Leadership Program at Institut Teknologi Del, Academic Year 2025/2026.",
+    skills: ["Leadership", "Communication", "Adaptability"],
+  },
+  {
+    id: 5,
+    title: "Artificial Intelligence & Christian Faith Seminar",
+    issuer: "Institut Teknologi Del & PT Epsindo Prima Solusi",
+    date: "Nov 2026",
+    image: "/Sertifikatepsindo.jpg",
+    description:
+      "Certificate of participation in the Artificial Intelligence & Christian Faith seminar held on 21 November 2026 at Gedung Serba Guna, Yayasan Del, Laguboti.",
+    skills: ["Artificial Intelligence", "Tech Ethics", "Industry Seminar"],
   },
 ];

@@ -48,12 +48,12 @@ export default function CertificationsPage() {
                     href={cert.image}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block mb-4 overflow-hidden rounded-2xl border border-rose-500/40 bg-[#080C16]"
+                    className="block mb-4 overflow-hidden rounded-2xl border border-rose-500/40 bg-[#080C16] aspect-[4/3]"
                   >
                     <img
                       src={cert.image}
                       alt={cert.title}
-                      className="w-full h-44 object-cover object-top hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </a>
                 )}
@@ -82,24 +82,38 @@ export default function CertificationsPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-rose-900/40 flex items-center justify-between">
-                <span className="text-[10px] font-mono font-black text-slate-400">
-                  ID: {cert.credentialId}
-                </span>
-                {cert.verifyUrl ? (
-                  <a
-                    href={cert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-black text-rose-400 hover:text-blue-300 transition-colors underline"
-                  >
-                    Verify →
-                  </a>
+              <div className="pt-4 border-t border-rose-900/40 flex flex-wrap items-center justify-between gap-2">
+                {cert.credentialId ? (
+                  <span className="text-[10px] font-mono font-black text-slate-400">
+                    ID: {cert.credentialId}
+                  </span>
                 ) : (
-                  <span className="text-[10px] font-black text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-md border border-emerald-500/50">
-                    Verified Academic
+                  <span className="text-[10px] font-mono font-bold text-slate-500">
+                    Participation Record
                   </span>
                 )}
+                <div className="flex items-center gap-3 ml-auto">
+                  {cert.image && (
+                    <a
+                      href={cert.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-black text-blue-300 hover:text-rose-400 transition-colors underline"
+                    >
+                      View Certificate
+                    </a>
+                  )}
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-black text-rose-400 hover:text-blue-300 transition-colors underline"
+                    >
+                      Verify Credential
+                    </a>
+                  )}
+                </div>
               </div>
             </TiltCard>
           ))}
