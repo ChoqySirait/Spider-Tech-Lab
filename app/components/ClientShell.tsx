@@ -123,9 +123,25 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
           
           {/* Logo Brand */}
-          <Link href="/" className="text-xl font-black tracking-tighter text-white flex items-center gap-1 group">
-            <span>CPS</span>
-            <span className="w-2 h-2 rounded-full bg-rose-600 dark:bg-slate-300 group-hover:scale-125 transition-transform"></span>
+          <Link
+            href="/"
+            aria-label="Spider-Tech Lab Home"
+            className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg"
+          >
+            <span
+              aria-hidden="true"
+              className="block h-[30px] w-[88px] md:h-[36px] md:w-[106px] max-w-[120px] bg-[#C71936] dark:bg-[#E7E9EF] hover:bg-[#E11D48] dark:hover:bg-white drop-shadow-[0_0_8px_rgba(199,25,54,0.35)] dark:drop-shadow-[0_0_8px_rgba(231,233,239,0.25)] transition-all duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              style={{
+                maskImage: "url('/LogoChoqy.png')",
+                WebkitMaskImage: "url('/LogoChoqy.png')",
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+              }}
+            />
           </Link>
 
           {/* Navigasi Desktop */}
