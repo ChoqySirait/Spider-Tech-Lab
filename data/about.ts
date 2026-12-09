@@ -8,8 +8,8 @@ export const ABOUT_PROFILE: AboutProfile = {
   educationPrefix: 'I am an Information Systems student at ',
   institutionName: 'Del Institute of Technology (IT Del)',
   educationSuffix:
-    ' focusing on Data Management, System Analysis, Software Engineering, User Interface/User Experience (UI/UX) Design, and Business Process Analysis.',
-  bio: 'Currently a 5th-semester student, I possess a strong curiosity regarding modern technology trends, career exploration, and building impactful digital solutions for society.',
+    ' focusing on fullstack web development, systems analysis, and relational database design.',
+  bio: 'Currently a 5th-semester Bachelor of Information Systems student (GPA: 3.42 / 4.00), accustomed to translating system requirements (SyRS) and data models (ERD, DFD) into structured web applications with REST API integration and SQL-based CRUD operations.',
   actions: {
     primary: {
       label: 'View Portfolio',
@@ -26,15 +26,19 @@ export const ABOUT_PROFILE: AboutProfile = {
 /** Ordered technical skill and tool categories displayed on the About page. */
 export const TECH_STACKS: TechStackCategory[] = [
   {
-    category: 'Programming & Web',
-    items: ['Java', 'C', 'JavaScript', 'HTML5', 'CSS3', 'Next.js', 'React', 'Tailwind CSS', 'Node'],
+    category: 'Programming Languages',
+    items: ['Golang', 'Python', 'JavaScript', 'TypeScript', 'PHP', 'C'],
   },
   {
-    category: 'Design & Prototyping',
-    items: ['Figma', 'UI/UX Design', 'Wireframing', 'User Research', 'Bizagi', 'Adobe', 'Capcut'],
+    category: 'Frameworks, Databases & Tools',
+    items: ['Next.js (React)', 'Tailwind CSS', 'MySQL', 'SQL Server (SSMS)', 'Visual Studio Code', 'Git'],
   },
   {
-    category: 'Core Competencies',
-    items: ['System Analysis', 'Database Management', 'Front-End', 'BPMN'],
+    category: 'System Analysis & Design',
+    items: ['System Requirements Specification (SyRS)', 'BPMN', 'ERD', 'DFD', 'CDM', 'PDM', 'Bizagi', 'Draw.io', 'Figma', 'Canva'],
+  },
+  {
+    category: 'Core Concepts',
+    items: ['REST API', 'Object-Oriented Programming (OOP)', 'Relational Database Design', 'CRUD Operations'],
   },
 ];

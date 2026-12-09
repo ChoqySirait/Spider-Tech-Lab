@@ -27,7 +27,7 @@ export default function ResumePage() {
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600/20 to-blue-600/20 border border-rose-500/40 px-4 py-1.5 rounded-full mb-3 shadow-md">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
               <span className="text-[11px] font-black uppercase tracking-widest text-rose-300 font-mono">
-               - My Experiance
+               - My Experience
               </span>
             </div>
 

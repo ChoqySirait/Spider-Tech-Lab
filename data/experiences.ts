@@ -3,31 +3,35 @@ import type { ExperienceItem } from '@/types/resume';
 /** Ordered list of experience and leadership entries displayed on the resume page. */
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    period: "FEB 2026 - PRESENT",
-    role: "Member of Student Consultative Assembly",
-    organization: "Student Consultative Assembly (MPM)",
-    institution: "Del Institute of Technology",
-    description: "Actively representing student aspirations, supervising the Student Executive Board (BEM), and contributing to institutional-level student organization policies."
+    period: 'February 2026 – Present',
+    role: 'Majelis Permusyawaratan Mahasiswa (MPM) – Member',
+    organization: 'Student Consultative Assembly (MPM)',
+    institution: 'Institut Teknologi Del',
+    description:
+      'Oversaw the performance of the Student Executive Board (BEM) as part of legislative governance and compiled periodic oversight reports.',
   },
   {
-    period: "AUG 2025 - MAY 2026",
-    role: "Peer Mentor (Freshmen Advisory)",
-    organization: "Campus Mentorship Program",
-    institution: "Del Institute of Technology",
-    description: "Guiding and mentoring freshmen through academic transition, character building, and dormitory life within the IT Del environment."
+    period: 'August 2025 – June 2026',
+    role: 'Student Mentor – Abang Asuh Program',
+    organization: 'Abang Asuh Program',
+    institution: 'Institut Teknologi Del',
+    description:
+      'Mentored new students in both academic and non-academic aspects over two semesters, guiding their adaptation to university life.',
   },
   {
-    period: "2024 - PRESENT",
-    role: "Active Member of Del Programming",
-    organization: "DELPRO (Student Activity Unit)",
-    institution: "Del Institute of Technology",
-    description: "Studying structured programming (Java, C, JS) and participating actively in departmental organization activities."
+    period: 'November 2024 – Present',
+    role: 'Del Programming Club (DELPRO) – Member',
+    organization: 'DELPRO (Student Activity Unit)',
+    institution: 'Institut Teknologi Del',
+    description:
+      'Participated in competitive programming practice sessions and represented DELPRO in Student Activity Unit (UKM) coordination meetings at the campus level.',
   },
   {
-    period: "2025 - 2026",
-    role: "Active Member of Del Data Science",
-    organization: "Student Activity Unit",
-    institution: "Del Institute of Technology",
-    description: "Studying Python, database structures, and data analysis fundamentals."
-  }
+    period: 'November 2024 – Present',
+    role: 'Del Data Science Club – Member',
+    organization: 'Student Activity Unit (UKM)',
+    institution: 'Institut Teknologi Del',
+    description:
+      'Participated in data analysis workshops and collaborative peer learning sessions focused on foundational data processing concepts.',
+  },
 ];
