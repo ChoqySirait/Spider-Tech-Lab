@@ -1,9 +1,21 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import SectionBadge from '../components/SectionBadge';
 import { ABOUT_PROFILE, TECH_STACKS } from '@/data/about';
+
+export const metadata: Metadata = {
+  title: 'About Me',
+  description:
+    'Academic background, GPA, and technical skill stack of Choqy Pananda Sirait, 5th-semester Information Systems student at Institut Teknologi Del.',
+  openGraph: {
+    title: 'About Me | Choqy Pananda Sirait',
+    description:
+      'Academic background, GPA, and technical skill stack of Choqy Pananda Sirait at Institut Teknologi Del.',
+  },
+};
 
 export default function AboutPage() {
   return (
