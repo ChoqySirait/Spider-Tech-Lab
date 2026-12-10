@@ -1,251 +1,217 @@
-# Spider-Tech Lab — Project Handoff & Architecture Documentation
+# Spider-Tech Lab — Internal Engineering & Handoff Documentation
 
-Internal engineering handoff document for the **Spider-Tech Lab** portfolio repository. This document reflects the live `main` branch state and is intended to help the project owner, collaborating developers, or a new AI assistant understand the architecture, completed phases, technical decisions, and remaining roadmap without reconstructing prior conversations.
-
----
-
-## 1. Project Overview
-
-**Spider-Tech Lab** is the personal portfolio web application of **Choqy Pananda Sirait** (Information Systems student at Del Institute of Technology / IT Del).
-
-- **Purpose**: Showcase software engineering, cybersecurity, system analysis, and UI/UX projects, alongside leadership experience, certifications, and contact channels.
-- **Visual Identity**: Inspired by Spider-Man's dual suit aesthetic, featuring two switchable themes:
-  - **Classic Suit (Light state / Default)**: Deep navy (`#0B1120`) paired with crimson/rose (`#E11D48` / `#F43F5E`) and blue (`#2563EB` / `#60A5FA`) accents.
-  - **Symbiote (Dark state)**: Pitch black (`#050508`) with monochrome silver/slate accents.
-- **Main Portfolio Sections**:
-  - `/` (`app/page.tsx`) — Hero landing page with interactive typewriter loop and theme-aware Spider-Man visual.
-  - `/about` (`app/about/page.tsx`) — Profile, education summary, and categorized tech stack.
-  - `/portfolio` (`app/portfolio/page.tsx`) — Category-filtered horizontal project carousel and project detail modal (6 projects).
-  - `/resume` (`app/resume/page.tsx`) — Experience & leadership carousel (4 entries).
-  - `/certifications` (`app/certifications/page.tsx`) — Certifications & badges grid (3 entries).
-  - `/contact` (`app/contact/page.tsx`) — Contact page and links.
-- **Interactive Shell**: Sticky navigation bar, theme toggle, custom desktop cursor ring, click ripple feedback, and an interactive `[>_]` command console (`SpiderTerminal`).
+Internal technical documentation for **Spider-Tech Lab**, the personal web portfolio of **Choqy Pananda Sirait**. This document reflects the live `main` branch and provides complete context for developers or AI assistants continuing work on the repository.
 
 ---
 
-## 2. Technology Stack
+## A. Project Context
 
-Verified from `package.json` and the local runtime environment:
-
-### Application Dependencies (`dependencies`)
-- **Next.js**: `16.3.4` (App Router)
-- **React**: `19.2.8`
-- **React DOM**: `19.2.8`
-
-### Development Tools (`devDependencies`)
-- **TypeScript**: `^5`
-- **Tailwind CSS**: `^4` (`4.3.3` installed)
-- **@tailwindcss/postcss**: `^4`
-- **ESLint**: `^9`
-- **eslint-config-next**: `16.3.4`
-- **@types/node**: `^20`
-- **@types/react**: `^19`
-- **@types/react-dom**: `^19`
-
-### Verified Local Environment
-- **Node.js**: `v24.22.1`
-- **npm**: `11.19.1`
+- **Purpose**: Showcase software engineering, systems analysis, cybersecurity, and UI/UX projects, alongside academic leadership experience, credentials, and direct contact channels.
+- **Owner & Audience**: Owned by Choqy Pananda Sirait (5th-semester Information Systems student, Institut Teknologi Del); aimed at recruiters, engineering collaborators, and academic/industry reviewers.
+- **Visual Identity**: Spider-Man-inspired dual-theme system:
+  - **Classic Suit (Light state / Default)**: Deep navy (`#0B1120`) with crimson/rose (`#E11D48` / `#F43F5E`) and blue (`#2563EB` / `#60A5FA`) accents.
+  - **Symbiote (Dark state)**: Obsidian black (`#050508`) with monochrome silver/slate accents.
+- **Current Stage**: Core data separation, shared component optimization, WhatsApp contact routing, certificate preview modal, theme-aware spider logo, SEO/Open Graph metadata, and `next/image` delivery optimization are complete on `main`.
 
 ---
 
-## 3. Project Architecture
+## B. Current Technology Stack
+
+Verified from `package.json` and the local runtime:
+
+| Category | Package / Tool | Version | Notes |
+| :--- | :--- | :--- | :--- |
+| Framework | `next` | `16.3.4` | App Router, Metadata API, `next/image`, `next/og` |
+| UI Runtime | `react`, `react-dom` | `19.2.8` | Client & Server Components |
+| Language | `typescript` | `^5` | Strict mode (`noEmit` check) |
+| Styling | `tailwindcss`, `@tailwindcss/postcss` | `^4` (`4.3.3`) | Tailwind CSS v4 via PostCSS |
+| Linting | `eslint`, `eslint-config-next` | `^9`, `16.3.4` | Flat config with Next.js & React Hooks rules |
+| Runtime | Node.js / npm | `v24.22.1` / `11.19.1` | Tested local environment |
+
+### Production Build Approach (`next build --webpack`)
+
+`package.json` uses `"build": "next build --webpack"`. On Windows with Node.js `v24.22.1`, Next.js `16.3.4` Turbopack reproducibly fails with `TurbopackInternalError: Failed to write app endpoint /page` while spawning the Node.js PostCSS worker for `app/globals.css`. Webpack compiles `app/globals.css` and `@tailwindcss/postcss` cleanly with zero CSS or config changes. When running inside a restricted Windows sandbox, `mkdir` calls under `.next/` can also hit transient `EPERM` errors; executing `npm run build` outside the sandbox succeeds reliably.
+
+---
+
+## C. Architecture
 
 ```text
 Spider-Tech-Lab/
 ├── app/
-│   ├── about/page.tsx            # About page (consumes data/about.ts)
-│   ├── certifications/page.tsx   # Certifications page (consumes data/certifications.ts)
-│   ├── contact/page.tsx          # Contact page
-│   ├── portfolio/page.tsx        # Portfolio carousel & modal (consumes data/projects.ts)
-│   ├── resume/page.tsx           # Experience & leadership carousel (consumes data/experiences.ts)
-│   ├── components/
-│   │   ├── ClientShell.tsx       # Global layout shell, navbar, cursor ring, ripples, terminal trigger
-│   │   ├── ScrollReveal.tsx      # One-time IntersectionObserver reveal wrapper
-│   │   ├── SectionBadge.tsx      # Animated section header pill badge
-│   │   ├── SpiderImage.tsx       # Theme-aware image switcher using useTheme()
-│   │   ├── SpiderTerminal.tsx    # Interactive command console modal
-│   │   ├── TiltCard.tsx          # 3D pointer-tilt & radial glare card wrapper
-│   │   ├── TypewriterLoop.tsx    # Continuous typing/deleting text loop
-│   │   └── TypewriterTitle.tsx   # One-time page title typewriter animation
-│   ├── context/
-│   │   └── ThemeContext.tsx      # External-store-backed theme provider & useTheme() hook
-│   ├── globals.css               # Tailwind v4 import, theme tokens, grid & keyframe animations
-│   └── layout.tsx                # Root layout wrapping children with ThemeProvider & ClientShell
-├── data/
-│   ├── about.ts                  # ABOUT_PROFILE and TECH_STACKS
-│   ├── certifications.ts         # CERTIFICATIONS
-│   ├── experiences.ts            # EXPERIENCES
-│   └── projects.ts               # PROJECT_CATEGORIES and PORTFOLIO_PROJECTS
-├── lib/
-│   └── contact.ts                # Centralized WhatsApp & email contact helpers
-├── types/
-│   ├── about.ts                  # AboutActionLink, AboutProfile, TechStackCategory
-│   ├── certifications.ts         # CertificationItem
-│   ├── portfolio.ts              # ProjectCategory, ProjectCategoryFilter, ProjectLinkType, ProjectItem
-│   └── resume.ts                 # ExperienceItem
-├── public/                       # Static images, SVGs (including SIFITE-cover.svg), and CV PDF
-├── docs/
-│   └── README.md                 # This internal handoff document
-├── AGENTS.md                     # Next.js 16 agent rules
-├── next.config.ts                # Next.js configuration
-├── postcss.config.mjs            # PostCSS configuration (@tailwindcss/postcss)
-└── package.json                  # Scripts (dev, build with --webpack, start, lint) & dependencies
+│   ├── about/page.tsx               # Server Component; exports route metadata & renders About
+│   ├── certifications/
+│   │   ├── layout.tsx               # Route metadata for /certifications
+│   │   └── page.tsx                 # Grid + accessible certificate preview modal
+│   ├── contact/
+│   │   ├── layout.tsx               # Route metadata for /contact
+│   │   └── page.tsx                 # WhatsApp contact form & Copy Email
+│   ├── portfolio/
+│   │   ├── layout.tsx               # Route metadata for /portfolio
+│   │   └── page.tsx                 # Category-filtered carousel & detail modal (next/image fill)
+│   ├── resume/
+│   │   ├── layout.tsx               # Route metadata for /resume
+│   │   └── page.tsx                 # Experience & leadership carousel
+│   ├── components/                  # Shared UI & interactive components
+│   ├── context/ThemeContext.tsx     # useSyncExternalStore theme provider
+│   ├── globals.css                  # Tailwind v4 import, grid backgrounds, keyframes
+│   ├── icon.jpg                     # Site favicon
+│   ├── layout.tsx                   # Root layout (lang="en"), global metadata, ThemeProvider, ClientShell
+│   ├── not-found.tsx                # 404 page
+│   ├── opengraph-image.tsx          # Dynamic 1200x630 PNG OG image via next/og
+│   ├── page.tsx                     # Homepage hero (100vh)
+│   └── robots.ts                    # Search engine crawl rules (allow: /)
+├── data/                            # Centralized static portfolio data
+├── types/                           # TypeScript contracts for data modules
+├── lib/                             # Shared utilities (contact.ts)
+├── public/                          # LogoChoqy.png, CV PDF, project covers, certificate images
+├── docs/README.md                   # This internal handoff document
+└── README.md                        # Public-facing repository README
 ```
 
 ---
 
-## 4. Data Separation & TypeScript Architecture
+## D. Data Architecture
 
-Static portfolio content has been separated from page rendering components across all primary content pages:
+Static content is decoupled from page components so content updates do not risk UI regressions:
 
-- **Portfolio**: `types/portfolio.ts` + `data/projects.ts` → consumed by `app/portfolio/page.tsx`
-- **Resume**: `types/resume.ts` + `data/experiences.ts` → consumed by `app/resume/page.tsx`
-- **Certifications**: `types/certifications.ts` + `data/certifications.ts` → consumed by `app/certifications/page.tsx`
-- **About**: `types/about.ts` + `data/about.ts` → consumed by `app/about/page.tsx`
-
-**Why**: Keeping static data and TypeScript contracts in `data/` and `types/` keeps page components focused on layout, state, and interactions, prevents duplicated inline interfaces, and makes future CV, project, and certification updates low-risk.
-
----
-
-## 5. SIFITE Project Integration
-
-- **Official Project Name**: `SIFITE — Sistem Informasi Arsip Berkas Digital FITE`
-- **Portfolio Position**: Project ID `6` in `data/projects.ts` (replaced the former `Upcoming Project #1` placeholder).
-- **Cover Asset**: `public/SIFITE.png` (and `public/SIFITE-cover.svg` in `public/`).
-- **Technology Discrepancy (Unresolved)**: `data/projects.ts` lists `MySQL 8` and `Google Cloud Storage`, whereas `public/CV_Choqy_Pananda_Sirait.pdf` lists `SQLite` for SIFITE. Neither source was altered; awaiting owner confirmation from the live SIFITE repository configuration.
-- **Repository**: https://github.com/ImmanuelTambunan/Sistem-Manejemen-File-FITE/tree/feat/testing-ci
-- **Project Context**: Collaborative group project for the *Pemrograman dan Pengujian Aplikasi Web* course at Institut Teknologi Del, targeting Fakultas Informatika dan Teknik Elektro (FITE: Informatika, Sistem Informasi, Teknik Elektro). Responsibilities were shared evenly among team members across coding, documentation, and testing; no single member independently developed the entire system.
-- **Capabilities & Stack**: Centralized digital document management, upload/file management, RBAC across six roles (`Super Admin`, `Dekan`, `BAAK`, `Kaprodi`, `Dosen`, `Mahasiswa`), public document submission and verification, search, retention/scheduled cleanup, and admin dashboards. Built with Go REST API, Next.js 14 App Router, TypeScript, MySQL 8, Google Cloud Storage, JWT/bcrypt, background workers, Playwright, and GitHub Actions (testing scope covering authentication, upload, search, verification, deletion, and retention).
+| Domain | Type Definitions | Data Module | Consumer |
+| :--- | :--- | :--- | :--- |
+| Portfolio | `types/portfolio.ts` | `data/projects.ts` (`PORTFOLIO_PROJECTS`, `PROJECT_CATEGORIES`) | `app/portfolio/page.tsx` |
+| Resume | `types/resume.ts` | `data/experiences.ts` (`EXPERIENCES`) | `app/resume/page.tsx` |
+| Certifications | `types/certifications.ts` | `data/certifications.ts` (`CERTIFICATIONS`) | `app/certifications/page.tsx` |
+| About | `types/about.ts` | `data/about.ts` (`ABOUT_PROFILE`, `TECH_STACKS`) | `app/about/page.tsx` |
 
 ---
 
-## 6. Certifications
+## E. Component Responsibilities
 
-- **Data Source**: `data/certifications.ts` (typed by `types/certifications.ts`) and rendered by `app/certifications/page.tsx` using a responsive 1/2/3-column grid with `object-contain` (`aspect-[4/3]`) previews.
-- **Verified JavaScript Certificate**: `JavaScript Programming Certification` (Dicoding Indonesia, `Feb 2026`, ID `1OP8R6R6VZQK`) links to `https://www.dicoding.com/certificates/1OP8R6R6VZQK` with `Verify Credential`. Original certificate image is pending owner-provided asset.
-- **Student Leadership Program**: `Student Leadership Program` (Institut Teknologi Del, `Oct 2026`, ID `078.04/ITDel/WR1/Adm/X/26`, preview `/Sertifikatasuh.jpeg`) with `View Certificate`. Kept distinct from the `Student Mentor – Abang Asuh Program` experience in `data/experiences.ts`.
-- **Artificial Intelligence & Christian Faith Seminar**: `Artificial Intelligence & Christian Faith Seminar` (Institut Teknologi Del & PT Epsindo Prima Solusi, `Nov 2026`, preview `/Sertifikatepsindo.jpg`, no credential ID) with `View Certificate`.
-- **Entries Pending Owner Verification**: `Advanced SQL & Database Security` (`ITDEL-SQL-2026`, `Sep 2026`) and `Network Packet Inspection & Analysis` (`CYBER-WIRE-2026`, `May 2026`) currently have no certificate image or external verification URL; the generic `Verified Academic` fallback badge was removed.
+- **`ClientShell.tsx`**: Global sticky navbar, mobile drawer, theme toggle, `[>_]` terminal trigger, click ripples (with `rippleTimersRef` unmount cleanup), custom desktop cursor ring updated via `cursorRef` + `requestAnimationFrame` (zero per-mousemove React re-renders), and the theme-aware spider brand logo (`public/LogoChoqy.png`, `1408×480` alpha-masked `<span>` in `#C71936` Classic Suit / `#E7E9EF` Symbiote, `30×88px` mobile / `36×106px` desktop, `motion-reduce` support).
+- **`TiltCard.tsx`**: 3D pointer-tilt and radial glare card wrapper updating `cardRef` and `glareRef` via `requestAnimationFrame` with zero-dimension bounds guards (`rect.width === 0 || rect.height === 0`).
+- **`ScrollReveal.tsx`**: One-time `IntersectionObserver` (`threshold: 0.15`) reveal wrapper that disconnects on reveal and unmount.
+- **`TypewriterLoop.tsx`**: Continuous typing/deleting loop using a single `setTimeout` per state transition (`2500ms` full-text pause, `500ms` restart pause, `35ms` delete, `70ms` type) cleared on unmount.
+- **`TypewriterTitle.tsx`**: Single-pass page header typewriter with typing and cursor-hide timer cleanup.
+- **`SpiderImage.tsx`**: Theme-aware Next.js `<Image>` wrapper (`useTheme()`), supporting `preload` (used on homepage hero) and responsive `sizes`.
+- **`SectionBadge.tsx`**: Stateless pulsing section header badge.
+- **`SpiderTerminal.tsx`**: Interactive `[>_]` command console modal (`help`, `whoami`, `securai`, `skills`, `projects`, `clear`, `exit`).
 
-## 6B. Contact & Content Synchronization
+### Certificate Preview Modal (`app/certifications/page.tsx`)
 
-- **WhatsApp Contact Integration (`lib/contact.ts`)**: Centralized `WHATSAPP_NUMBER` (`6282175305291`), `CONTACT_EMAIL` (`choqypenandasirait@gmail.com`), and `createWhatsAppUrl(message)` (`https://wa.me/6282175305291?text=...`).
-  - Homepage `CONTACT ME` (`app/page.tsx`) and About `Contact Me` (`data/about.ts` / `app/about/page.tsx`) open WhatsApp in a new tab; homepage `EMAIL` link remains preserved.
-  - Contact form (`app/contact/page.tsx`) validates required fields and opens WhatsApp with formatted `Name`, `Subject`, and `Message` (`Continue to WhatsApp`), while keeping `Copy Email`.
-- **Resume & About Synchronization (`public/CV_Choqy_Pananda_Sirait.pdf`)**:
-  - Updated `data/experiences.ts` to match CV roles, periods, and descriptions (`MPM`, `Student Mentor – Abang Asuh Program`, `DELPRO`, `Del Data Science Club`) and fixed `- My Experiance` → `- My Experience` in `app/resume/page.tsx`.
-  - Updated `data/about.ts` with 5th-semester Bachelor of Information Systems, GPA `3.42 / 4.00`, and CV-aligned skill categories (`Programming Languages`, `Frameworks, Databases & Tools` including `Tailwind CSS`, `System Analysis & Design`, `Core Concepts`).
-
----
-
-## 7. Completed Development Phases
-
-| Phase / Task | Objective | Key Files | Commits | Validation |
-| :--- | :--- | :--- | :--- | :--- |
-| **Phase 01 — SIFITE Integration** | Add SIFITE cover asset, project entry, and replace `Upcoming Project #1` | `public/SIFITE-cover.svg`, `app/portfolio/page.tsx` | `76af8b9`, `c9409bb`, `087afdf` | `tsc` passed; `eslint` clean on modified file |
-| **Phase 02.1 — Portfolio Data Separation** | Extract portfolio types, projects array, and category filters | `types/portfolio.ts`, `data/projects.ts`, `app/portfolio/page.tsx` | `3d493c0`, `e1efd24`, `6aea7a9` | `tsc` passed; `eslint` 0 errors |
-| **Maintenance Task 01 — ThemeContext Lint Fix** | Resolve `react-hooks/set-state-in-effect` using `useSyncExternalStore` | `app/context/ThemeContext.tsx` | `1bc869b` | `tsc` passed; `npm run lint` 0 errors |
-| **Phase 02.2 — Resume & Certifications** | Separate experience and certification data/types | `types/resume.ts`, `data/experiences.ts`, `app/resume/page.tsx`, `types/certifications.ts`, `data/certifications.ts`, `app/certifications/page.tsx` | `36d0588`, `85e2da2` | `tsc` passed; `npm run lint` 0 errors |
-| **Phase 02.3 — About Page** | Separate About types, profile/education, and tech stack data | `types/about.ts`, `data/about.ts`, `app/about/page.tsx` | `063509c`, `f4cc86b`, `07c1692` | `tsc` passed; `npm run lint` 0 errors |
-| **Maintenance Task 02 — Stable Build** | Configure `npm run build` to use `next build --webpack` | `package.json` | `97ac1fd` | `tsc`, `npm run lint`, and `npm run build` (outside sandbox) passed (9/9 routes) |
-| **Certification URL Update** | Update JavaScript certification verification link | `data/certifications.ts` | `8b116de` | `tsc` passed; `eslint` 0 errors |
-| **Phase 02.4 — Shared Components Review** | Optimize `ClientShell` cursor & `TiltCard` pointer handling; fix animation cleanup | `app/components/ClientShell.tsx`, `app/components/TiltCard.tsx`, `app/components/ScrollReveal.tsx`, `app/components/TypewriterLoop.tsx` | `7c3f8fa`, `99ce028`, `d1d43ce` | `tsc` passed; `npm run lint` 0 errors |
+- Cards render text, tags, and actions without inline certificate images.
+- `View Certificate` opens an accessible in-page modal (`role="dialog"`, `aria-modal="true"`, `aria-labelledby="certificate-modal-title"`) displaying Next.js `<Image unoptimized>` with `object-contain` so signatures, certificate numbers, and dates remain uncropped.
+- Focus moves to the close button on open, `Tab`/`Shift+Tab` wraps inside the dialog, `Escape` or backdrop click closes it, `document.body.style.overflow` is locked while open and restored on close, and focus returns to the originating trigger button.
 
 ---
 
-## 8. Git Commit History
+## F. Contact Flow
 
-Verified commits on `main` (prior to this handoff commit):
-
-- `76af8b9` — `feat(portfolio): add SIFITE cover asset` (Created `public/SIFITE-cover.svg`)
-- `c9409bb` — `feat(portfolio): add SIFITE project entry` (Added SIFITE project entry to portfolio)
-- `087afdf` — `fix(portfolio): replace upcoming project placeholder` (Removed `Upcoming Project #1` and set SIFITE to ID `6`)
-- `3d493c0` — `refactor(portfolio): extract project type definitions` (Created `types/portfolio.ts`)
-- `e1efd24` — `refactor(portfolio): move project entries into data module` (Created `data/projects.ts`)
-- `6aea7a9` — `refactor(portfolio): extract project category configuration` (Moved `PROJECT_CATEGORIES` to `data/projects.ts`)
-- `1bc869b` — `fix(theme): resolve React hooks lint violation` (Refactored `ThemeContext.tsx` to `useSyncExternalStore`)
-- `36d0588` — `refactor(resume): centralize experience data` (Created `types/resume.ts` and `data/experiences.ts`)
-- `85e2da2` — `refactor(certifications): centralize certification data` (Created `types/certifications.ts` and `data/certifications.ts`)
-- `063509c` — `refactor(about): extract about type definitions` (Created `types/about.ts`)
-- `f4cc86b` — `refactor(about): centralize profile and education data` (Created `data/about.ts` with `ABOUT_PROFILE`)
-- `07c1692` — `refactor(about): centralize skills and technology data` (Added `TECH_STACKS` to `data/about.ts`)
-- `97ac1fd` — `chore(build): use webpack for stable production builds` (Updated `package.json` build script to `next build --webpack`)
-- `8b116de` — `fix(certifications): update JavaScript certificate verification URL` (Set Dicoding verification URL)
-- `7c3f8fa` — `perf(components): optimize custom cursor interactions` (Ref + `requestAnimationFrame` cursor updates and ripple timer cleanup in `ClientShell.tsx`)
-- `99ce028` — `perf(components): optimize TiltCard interactions` (Ref + `requestAnimationFrame` tilt/glare updates and zero-size bounds guard in `TiltCard.tsx`)
-- `d1d43ce` — `fix(components): improve animation lifecycle cleanup` (`observer.disconnect()` in `ScrollReveal.tsx` and single-timer transition in `TypewriterLoop.tsx`)
-- `aceeea2` — `docs(project): add comprehensive project handoff README` (Created `docs/README.md`)
-- `d6d7b9e` — `Fix : Fill in Missing Data` (Updated `data/projects.ts` and added `public/SIFITE.png`, `public/Sertifikatasuh.jpeg`)
-- `2995381` — `Docs : Renew Cv and Certificate` (Updated `public/CV_Choqy_Pananda_Sirait.pdf`, `app/certifications/page.tsx`, `data/certifications.ts`, added `public/Sertifikatepsindo.jpg`)
-- `0e62ea0` — `Fix: add image property to CertificationItem type` (Added optional `image` field to `types/certifications.ts`)
-- `fb68525` — `feat(contact): route contact actions to WhatsApp` (Created `lib/contact.ts` and routed Homepage, About, and Contact form actions to WhatsApp)
-- `d4dc8c4` — `feat(certifications): improve certificate previews and evidence links` (Updated certification records, `object-contain` previews, `View Certificate` / `Verify Credential` actions)
-- `00459a4` — `fix(content): align resume and skills with current CV` (Synchronized `data/experiences.ts`, `app/resume/page.tsx`, and `data/about.ts` with the latest CV)
+- **`lib/contact.ts`**: Centralizes `WHATSAPP_NUMBER`, `CONTACT_EMAIL` (`choqypenandasirait@gmail.com`), `DEFAULT_WHATSAPP_MESSAGE`, and `createWhatsAppUrl(message)` (using `encodeURIComponent`).
+- **Homepage (`app/page.tsx`)**: `CONTACT ME` opens `createWhatsAppUrl()` in a new tab (`target="_blank" rel="noopener noreferrer"`); `EMAIL`, `GITHUB`, `LINKEDIN`, and `DOWNLOAD CV` remain preserved.
+- **About (`data/about.ts` / `app/about/page.tsx`)**: Secondary `Contact Me` button uses `createWhatsAppUrl()` (`isExternal: true`), while `View Portfolio` navigates internally.
+- **Contact Page (`app/contact/page.tsx`)**: Form inputs (`Full Name`, `Subject / Topic`, `Message`) have `sr-only` labels, validate non-empty trimmed values, and submit via `Continue to WhatsApp` to `createWhatsAppUrl(...)`. `Copy Email` remains preserved.
 
 ---
 
-## 9. Technical Decisions & Known Issues
+## G. Certification & Asset Management
 
-- **`ThemeContext` (`useSyncExternalStore`)**: Replaced `useState` + `useEffect` initialization with `useSyncExternalStore` for both `theme` (`localStorage` key `'theme'` + `storage` event) and `mounted` (`false` on server, `true` on client), plus a `useEffect` dedicated solely to toggling `.dark` on `document.documentElement`.
-- **Webpack Production Build (`next build --webpack`)**: On this Windows + Node.js `v24.22.1` environment, Next.js `16.3.4` Turbopack reproducibly fails with `TurbopackInternalError: Failed to write app endpoint /page` while spawning the Node.js PostCSS worker for `app/globals.css`. Webpack compiles `app/globals.css` and `@tailwindcss/postcss` cleanly. Additionally, running builds inside the restricted Windows sandbox can hit transient `EPERM: operation not permitted, mkdir` under `.next/`; running `npm run build` outside the sandbox succeeds reliably.
-- **Shared Component Audit Decisions**:
-  - **Refactored**: `ClientShell.tsx` (eliminated per-mousemove React re-renders via `cursorRef` + `rAF` and tracked ripple timeouts for unmount cleanup), `TiltCard.tsx` (eliminated per-mousemove React re-renders via `cardRef`/`glareRef` + `rAF` and added zero-dimension guard), `ScrollReveal.tsx` (switched to `observer.disconnect()`), `TypewriterLoop.tsx` (replaced uncleaned nested `setTimeout` with a single-timer state transition).
-  - **Left Unchanged**: `TypewriterTitle.tsx` (already cleans up both timers cleanly), `SectionBadge.tsx` (minimal stateless UI), `SpiderImage.tsx` (intentionally keeps `<img>` until dedicated image optimization phase), `SpiderTerminal.tsx` (clean command switch and modal lifecycle).
-- **Remaining Lint Warnings**: 4 `@next/next/no-img-element` warnings (`1` in `app/components/SpiderImage.tsx`, `2` in `app/portfolio/page.tsx`, `1` in `app/certifications/page.tsx`).
-
----
-
-## 10. Validation Results
-
-Latest checks after Phase 02.4 (`d1d43ce`):
-
-- **`npx tsc --noEmit`**: Passed (exit code `0`).
-- **`npm run lint`**: Passed (exit code `0`, `0` errors, `3` pre-existing `@next/next/no-img-element` warnings).
-- **`npm run build`**: Executed outside the restricted Windows sandbox after adding this documentation (see final verification report).
+| ID | Title | Action(s) | Evidence / Verification Status |
+| :--- | :--- | :--- | :--- |
+| `1` | JavaScript Programming Certification | `Verify Credential` | Verified Dicoding URL (`https://www.dicoding.com/certificates/1OP8R6R6VZQK`), ID `1OP8R6R6VZQK`; image pending owner asset |
+| `2` | Advanced SQL & Database Security | None | Needs owner verification (`ITDEL-SQL-2026`, `Sep 2026`, no image/URL) |
+| `3` | Network Packet Inspection & Analysis | None | Needs owner verification (`CYBER-WIRE-2026`, `May 2026`, no image/URL) |
+| `4` | Student Leadership Program | `View Certificate` | Local image `/Sertifikatasuh.jpeg`, ID `078.04/ITDel/WR1/Adm/X/26`, `Oct 2026` (distinct from Resume `Abang Asuh` mentoring) |
+| `5` | Artificial Intelligence & Christian Faith Seminar | `View Certificate` | Local image `/Sertifikatepsindo.jpg`, `Nov 2026`, no credential ID on document |
 
 ---
 
-## 11. AI-Assisted Development Approach
+## H. Completed Development History
 
-AI tools have been used as development assistants for coding, refactoring, debugging, research, and documentation. The project owner provides the project direction, requirements, ideas, development flow, reviews, and technical decisions, and is responsible for understanding and validating the resulting implementation.
+Verified commits on `main` (prior to this documentation commit):
+
+- `76af8b9` — `feat(portfolio): add SIFITE cover asset` (`public/SIFITE-cover.svg`)
+- `c9409bb` — `feat(portfolio): add SIFITE project entry` (`app/portfolio/page.tsx`)
+- `087afdf` — `fix(portfolio): replace upcoming project placeholder` (SIFITE set to ID `6`)
+- `3d493c0` — `refactor(portfolio): extract project type definitions` (`types/portfolio.ts`)
+- `e1efd24` — `refactor(portfolio): move project entries into data module` (`data/projects.ts`)
+- `6aea7a9` — `refactor(portfolio): extract project category configuration` (`PROJECT_CATEGORIES`)
+- `1bc869b` — `fix(theme): resolve React hooks lint violation` (`useSyncExternalStore` in `ThemeContext.tsx`)
+- `36d0588` — `refactor(resume): centralize experience data` (`types/resume.ts`, `data/experiences.ts`)
+- `85e2da2` — `refactor(certifications): centralize certification data` (`types/certifications.ts`, `data/certifications.ts`)
+- `063509c` — `refactor(about): extract about type definitions` (`types/about.ts`)
+- `f4cc86b` — `refactor(about): centralize profile and education data` (`data/about.ts`)
+- `07c1692` — `refactor(about): centralize skills and technology data` (`TECH_STACKS`)
+- `97ac1fd` — `chore(build): use webpack for stable production builds` (`package.json`)
+- `8b116de` — `fix(certifications): update JavaScript certificate verification URL` (`data/certifications.ts`)
+- `7c3f8fa` — `perf(components): optimize custom cursor interactions` (`ClientShell.tsx`)
+- `99ce028` — `perf(components): optimize TiltCard interactions` (`TiltCard.tsx`)
+- `d1d43ce` — `fix(components): improve animation lifecycle cleanup` (`ScrollReveal.tsx`, `TypewriterLoop.tsx`)
+- `aceeea2` — `docs(project): add comprehensive project handoff README` (`docs/README.md`)
+- `d6d7b9e` — `Fix : Fill in Missing Data` (`data/projects.ts`, `public/SIFITE.png`, `public/Sertifikatasuh.jpeg`)
+- `2995381` — `Docs : Renew Cv and Certificate` (`public/CV_Choqy_Pananda_Sirait.pdf`, `public/Sertifikatepsindo.jpg`, certifications UI)
+- `0e62ea0` — `Fix: add image property to CertificationItem type` (`types/certifications.ts`)
+- `fb68525` — `feat(contact): route contact actions to WhatsApp` (`lib/contact.ts`, Homepage, About, Contact)
+- `d4dc8c4` — `feat(certifications): improve certificate previews and evidence links` (`data/certifications.ts`, `app/certifications/page.tsx`)
+- `00459a4` — `fix(content): align resume and skills with current CV` (`data/experiences.ts`, `app/resume/page.tsx`, `data/about.ts`)
+- `760419c` — `docs(project): update portfolio documentation and handoff` (`README.md`, `docs/README.md`)
+- `bb18846` — `feat(certifications): add in-page certificate preview modal` (`app/certifications/page.tsx`)
+- `1ec0192` — `feat(navigation): replace CPS brand with responsive spider logo` (`public/LogoChoqy.png`, `ClientShell.tsx`)
+- `f43ed38` — `feat(seo): improve page metadata and social sharing` (`app/layout.tsx`, route layouts/metadata, `app/opengraph-image.tsx`, `app/robots.ts`)
+- `9b5519d` — `perf(images): optimize portfolio image delivery` (`SpiderImage.tsx`, `app/page.tsx`, `app/portfolio/page.tsx`)
+- `b3ba723` — `docs(readme): rewrite public project documentation` (`README.md`)
 
 ---
 
-## 12. Remaining Roadmap
+## I. Git Workflow
+
+- Work directly on `main`; do not create branches unless requested by the owner.
+- One meaningful activity per commit; review `git diff --cached` before committing.
+- Never push to GitHub without explicit permission.
+- Inspect `git status` before starting and keep the working tree clean after each task.
+- Never discard or overwrite the owner's uncommitted changes without confirmation.
+
+---
+
+## J. Validation & SEO / Performance Notes
+
+- **SEO & Social Sharing**: `app/layout.tsx` sets `lang="en"`, title template (`%s | Choqy Pananda Sirait`), Open Graph, Twitter `summary_large_image`, keywords, and robots. Route-specific metadata is exported via `app/about/page.tsx` and `layout.tsx` files for `/portfolio`, `/resume`, `/certifications`, and `/contact`. `app/opengraph-image.tsx` generates a `1200×630` PNG using `public/LogoChoqy.png`. `app/robots.ts` allows `/`.
+- **Image Optimization**: `SpiderImage.tsx` (with `preload` on the hero) and `app/portfolio/page.tsx` (cards and modal with `fill` and `sizes`) now use Next.js `<Image>`, eliminating all `@next/next/no-img-element` warnings. Certificate modal images use `<Image unoptimized>` with `object-contain` to preserve full document legibility.
+- **Lighthouse**: Not executed (`lighthouse` CLI is not installed in this environment; no scores invented).
+- **Commands**:
+  ```bash
+  npx tsc --noEmit
+  npm run lint
+  npm run build   # Run outside restricted Windows sandbox (uses next build --webpack)
+  ```
+  After `9b5519d`, `npx tsc --noEmit` and `npm run lint` both passed with **0 errors and 0 warnings**. Final production build results are recorded after this commit.
+
+---
+
+## K. Known Issues & Owner Decisions
 
 ### Completed
-- Phase 01 — SIFITE Portfolio Integration
-- Phase 02.1 — Portfolio Data Separation
-- Maintenance Task 01 — ThemeContext Lint Fix
-- Phase 02.2 — Resume & Certifications Data Separation
-- Phase 02.3 — About Page Data Separation
-- Maintenance Task 02 — Stable Webpack Production Build
-- JavaScript Certificate Verification URL Update
-- Phase 02.4 — Shared Components Review & Refactoring
+- All data separation (`portfolio`, `resume`, `certifications`, `about`), `ThemeContext` `useSyncExternalStore` fix, Webpack build stabilization, shared component optimization, WhatsApp routing, certificate preview modal, theme-aware spider logo, SEO metadata + OG image + `robots.ts`, `next/image` migration, and root `README.md` rewrite.
 
-### In Progress
-- Phase 02.5 — Project Handoff Documentation & Final Review
+### Needs Owner Confirmation
+1. **Canonical Production Domain**: Root `README.md` lists `https://portfolio-sdrhana.vercel.app`, while `public/CV_Choqy_Pananda_Sirait.pdf` lists `kirito-ss.vercel.app`. Because the canonical domain is unconfirmed, `metadataBase`, `alternates.canonical`, and `app/sitemap.ts` were intentionally omitted rather than guessing.
+2. **SIFITE Database Discrepancy**: `public/CV_Choqy_Pananda_Sirait.pdf` lists `SQLite`, while `data/projects.ts` lists `MySQL 8` and `Google Cloud Storage`.
+3. **Unverified Certifications**: `Advanced SQL & Database Security` (`ITDEL-SQL-2026`) and `Network Packet Inspection & Analysis` (`CYBER-WIRE-2026`) lack certificate images or verification URLs; `JavaScript Programming Certification` image is pending owner asset.
+4. **Repository License**: No `LICENSE` file exists; owner should decide whether to add one.
 
 ### Planned
-- Classic Suit and Symbiote theme consistency review
-- Animation optimization and `prefers-reduced-motion` support
-- Accessibility and keyboard interaction audit (modal focus traps, Escape key handling, ARIA labels)
-- Responsive design validation across mobile/tablet/desktop
-- Next.js `<Image>` migration and resolution of the 3 `@next/next/no-img-element` warnings
-- SEO and metadata improvements
-- Updated CV PDF (`public/`)
-- Authentic certificate images and project screenshots
-- Owner verification of personal experience and certification details (dates/IDs)
-- Final browser testing and deployment review
+- Add `metadataBase`, `alternates.canonical`, and `app/sitemap.ts` once the production domain is confirmed.
+- Capture authentic UI screenshots for the root `README.md`.
+- Run browser-based responsive, keyboard-navigation, and Lighthouse audits on the deployed build.
 
 ---
 
-## 13. Instructions for Continuing the Project
+## L. Roadmap
 
-- Work directly on `main` (do not create new branches unless explicitly requested by the owner).
-- Make one commit per meaningful activity and never push to GitHub without explicit permission.
-- Inspect `git status` before every activity and never discard unrelated changes.
-- Preserve existing portfolio data unless approved; never invent personal achievements, dates, certificates, or project metrics.
-- Prefer small, explainable changes and validate (`npx tsc --noEmit`, `npm run lint`, and `npm run build` outside the sandbox) before committing.
-- Explain technical changes clearly to the owner after each phase.
-- Any new AI assistant should read `AGENTS.md`, this `docs/README.md`, and inspect `git status` / `git log` before making changes.
+1. Confirm canonical production URL and add `metadataBase` + `app/sitemap.ts`.
+2. Resolve SIFITE technology stack discrepancy and unverified SQL/Network certification records with owner evidence.
+3. Capture live production screenshots and run Lighthouse / browser accessibility verification.
+
+---
+
+## M. AI-Assisted Development
+
+AI tools assist with implementation, debugging, code review, refactoring, and documentation. The project owner provides project direction, requirements, ideas, workflow decisions, reviews, and validation, and is responsible for understanding and verifying the resulting work.
