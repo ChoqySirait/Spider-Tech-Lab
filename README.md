@@ -1,73 +1,150 @@
-# 🕸️ Spider-Tech Lab // Personal Web Portfolio
+<p align="center">
+  <img src="public/LogoChoqy.png" alt="Spider-Tech Lab Logo" width="240" />
+</p>
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
-![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel)
-![Status](https://img.shields.io/badge/Status-Active_Development-emerald?style=for-the-badge)
+# Spider-Tech Lab
 
-A high-performance, modern personal web portfolio engineered with Next.js App Router, TypeScript, and Tailwind CSS. Built with a signature **Spider-Man & Symbiote Cyberpunk Aesthetic**, featuring interactive micro-interactions, an embedded tech terminal, dynamic theme switching, and strict UI/UX consistency.
+**Personal Web Portfolio — Choqy Pananda Sirait**
 
-🚀 **Live Demo:** [portfolio-sdrhana.vercel.app](https://portfolio-sdrhana.vercel.app)
+A personal web portfolio built with Next.js App Router, React, TypeScript, and Tailwind CSS. Designed with a Spider-Man-inspired visual identity featuring switchable **Classic Suit** (crimson and navy) and **Symbiote** (monochrome dark) themes, centralized portfolio data modules, and interactive UI components.
 
 ---
 
-## 📌 Key Features & Engineering Highlights
+## Quick Navigation
 
-- 🔴🔵 **Classic vs. Symbiote Dual Theme Switcher**: 
-  - **Classic Suit Mode**: Vibrant Red Crimson & Royal Navy theme with custom Spider-Grid background.
-  - **Symbiote Dark Mode**: Deep Monochrome Obsidian & Silver theme. Uses a custom `SpiderImage` component to guarantee **100% Client-Safe Hydration** without layout glitches during asset switching (`Spiderman.png` -> `BlackSpider.png`).
-- 📏 **100vh Viewport Optimization (Zero-Scroll Hero)**:
-  - Compact typography scaling and precision padding ensure the Hero Section fits flawlessly within a single desktop screen without triggering vertical scrollbars.
-- ⚡ **Zero-CLS Typewriter Animations**:
-  - **TypewriterLoop**: Infinite typewriter sequence on the Hero title with strict height locking (`min-h`) to prevent Cumulative Layout Shifts (CLS) on mobile.
-  - **TypewriterTitle**: Single-pass typewriter header animation on all internal sub-pages for a clean, non-distracting reading experience.
-- 🎨 **Unified Component Architecture**:
-  - Global implementation of `SectionBadge` (Cyberpunk Pulsing Dot) and `TiltCard` (Crimson-Obsidian Dark Gradient) for 100% design consistency across all routes. Solid crimson CTA buttons with glowing drop-shadows.
-- 🖥️ **Peter's Tech Lab Terminal (`[>_]`)**: 
-  - Interactive modal terminal capable of executing custom commands (`help`, `skills`, `projects`, `contact`, `clear`) with synthetic audio feedback.
-- 🕷️ **Spider-Sense Trailing Ring Cursor**:
-  - Custom trailing interactive cursor ring mimicking Spider-Sense alerts on mouse movement and click ripples.
+- **Live Portfolio**: [portfolio-sdrhana.vercel.app](https://portfolio-sdrhana.vercel.app)
+- **GitHub**: [github.com/ChoqySirait](https://github.com/ChoqySirait)
+- **LinkedIn**: [linkedin.com/in/choqypanandasirait](https://www.linkedin.com/in/choqypanandasirait)
+- **Resume PDF**: [CV_Choqy_Pananda_Sirait.pdf](public/CV_Choqy_Pananda_Sirait.pdf)
+- **Contact**: [WhatsApp](https://wa.me/6282175305291) · `choqypenandasirait@gmail.com`
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## About the Project
 
-- **Core Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict Typing)
-- **Styling & Design**: [Tailwind CSS](https://tailwindcss.com/) with CSS Custom Variables & Webkit Blending
-- **Component Architecture**: Client-Side Shell Architecture (`ClientShell`), Custom Hooks for Theme Management, and Modular UI Cards
-- **Deployment & CI/CD**: [Vercel](https://vercel.com/) Auto-Deployment Engine
+**Spider-Tech Lab** showcases the academic background, software engineering projects, leadership experience, and technical credentials of **Choqy Pananda Sirait**, an Information Systems student at Institut Teknologi Del (IT Del). The site balances a distinctive themed presentation with clean separation between static content modules and UI rendering components.
 
 ---
 
-## 📂 Repository Structure
+## Website Features
+
+- **Classic Suit & Symbiote Dual Themes**: Persistent light/dark theme switching via `ThemeContext` (`useSyncExternalStore` + `localStorage`).
+- **Theme-Aware Spider Logo**: Responsive navbar brand using `public/LogoChoqy.png` with CSS alpha-masking (`#C71936` in Classic Suit, `#E7E9EF` in Symbiote).
+- **Portfolio Carousel & Detail Modal**: Category-filtered project showcase (`All`, `Cybersecurity & AI`, `UI/UX & Product Design`, `Fullstack & Systems`) with full project detail modals and external repository/prototype links.
+- **Resume & Experience Timeline**: Horizontal card carousel for organizational leadership and mentoring experience.
+- **Certifications Grid & Preview Modal**: Responsive 1/2/3-column grid with an accessible in-page certificate preview modal (`View Certificate`) and external verification links (`Verify Credential`).
+- **Direct WhatsApp & Email Contact**: Centralized contact helper routing primary contact actions and form submissions to WhatsApp, alongside one-click email copying and homepage email access.
+- **Interactive Shell & Animations**: Embedded `[>_]` command console (`SpiderTerminal`), `TiltCard` pointer-tilt effects, `ScrollReveal` transitions, and typewriter animations.
+
+---
+
+## Screenshots and Visual Preview
+
+Verified production UI screenshots are not yet included in the repository and will be added once captured from the live deployment.
+
+---
+
+## Technology Stack
+
+Verified against `package.json`:
+
+| Technology | Version | Role |
+| :--- | :--- | :--- |
+| **Next.js** | `16.3.4` | App Router framework, metadata API, image optimization |
+| **React** | `19.2.8` | UI library |
+| **TypeScript** | `^5` | Static typing across pages, components, and data |
+| **Tailwind CSS** | `^4` (`4.3.3`) | Utility-first styling (`@tailwindcss/postcss`) |
+| **ESLint** | `^9` | Linting with `eslint-config-next` (`16.3.4`) |
+
+---
+
+## Project Structure
 
 ```text
+Spider-Tech-Lab/
 ├── app/
-│   ├── components/            # Modular & Reusable UI Components
-│   │   ├── ClientShell.tsx    # Root interactive wrapper & cursor ring
-│   │   ├── SectionBadge.tsx   # Unified Cyberpunk Red Badge Component
-│   │   ├── ScrollReveal.tsx   # On-scroll reveal animation wrapper
-│   │   ├── SpiderImage.tsx    # Client-safe dark/light theme image renderer
-│   │   ├── SpiderTerminal.tsx # Peter's Tech Lab terminal engine
-│   │   ├── TiltCard.tsx       # Interactive 3D tilt hover effect card
-│   │   ├── TypewriterLoop.tsx # Infinite hero name typewriter engine
-│   │   └── TypewriterTitle.tsx# Single-pass page header typewriter
-│   ├── context/
-│   │   └── ThemeContext.tsx   # React Context for Classic/Symbiote switching
-│   ├── about/                 # Background, Education & Skill Matrix
-│   ├── portfolio/             # Featured Projects Carousel & Modal View
-│   ├── resume/                # Experience & Leadership Timeline
-│   ├── certifications/        # Credentials, Badges & Verification Links
-│   ├── contact/               # Interactive Form & Direct Collaboration Card
-│   ├── globals.css            # Custom CSS Animations, Blending & Grid Themes
-│   ├── layout.tsx             # Root layout & SEO Metadata
-│   └── page.tsx               # Landing Hero Section (100vh Optimized)
-├── public/                    # Assets (PNG, Icons, Audio, PDF Resume)
-└── README.md                  # Project Documentation
-
+│   ├── about/             # About page & academic profile
+│   ├── certifications/    # Certifications grid & accessible preview modal
+│   ├── components/        # Reusable UI components (ClientShell, TiltCard, SpiderImage, etc.)
+│   ├── contact/           # WhatsApp contact form & email copy card
+│   ├── context/           # ThemeContext provider
+│   ├── portfolio/         # Project carousel & detail modal
+│   ├── resume/            # Experience & leadership carousel
+│   ├── layout.tsx         # Root layout & global SEO metadata
+│   ├── opengraph-image.tsx# Dynamic 1200x630 Open Graph social preview
+│   ├── robots.ts          # Search engine indexing rules
+│   └── page.tsx           # Homepage hero section
+├── data/                  # Centralized portfolio content modules
+├── types/                 # TypeScript interfaces for portfolio content
+├── lib/                   # Shared utilities (WhatsApp & email contact helpers)
+├── public/                # Static assets (logo, project images, CV PDF, certificates)
+└── docs/                  # Internal engineering handoff documentation
 ```
+
 ---
-## 👤 Author
-### Choqy Pananda Sirait
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (tested on `v24.22.1`)
+- **npm** (tested on `11.19.1`)
+- **Git**
+
+### Installation & Local Development
+
+```bash
+git clone https://github.com/ChoqySirait/Spider-Tech-Lab.git
+cd Spider-Tech-Lab
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Validation Commands
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+---
+
+## Available Scripts
+
+| Script | Command | Description |
+| :--- | :--- | :--- |
+| `dev` | `next dev` | Starts the local Next.js development server |
+| `build` | `next build --webpack` | Builds the production bundle using Webpack |
+| `start` | `next start` | Runs the compiled production server |
+| `lint` | `eslint` | Runs ESLint across the repository |
+
+---
+
+## Portfolio Content
+
+Static content is separated from page components into typed modules:
+
+- **Projects & Categories**: `data/projects.ts` (`types/portfolio.ts`)
+- **Experience & Leadership**: `data/experiences.ts` (`types/resume.ts`)
+- **Certifications**: `data/certifications.ts` (`types/certifications.ts`)
+- **About & Skills**: `data/about.ts` (`types/about.ts`)
+
+---
+
+## AI-Assisted Development Disclosure
+
+AI tools were used as development assistants for implementation, debugging, refactoring, and documentation. Project direction, feature requirements, ideas, development flow, review, and validation were guided by the project owner.
+
+---
+
+## Author & Contact
+
+**Choqy Pananda Sirait**
+
+- **WhatsApp**: [Chat on WhatsApp](https://wa.me/6282175305291)
+- **Email**: `choqypenandasirait@gmail.com`
+- **GitHub**: [github.com/ChoqySirait](https://github.com/ChoqySirait)
+- **LinkedIn**: [linkedin.com/in/choqypanandasirait](https://www.linkedin.com/in/choqypanandasirait)
