@@ -97,6 +97,7 @@ export default function HomePage() {
                   lightSrc="/Spiderman.png"
                   darkSrc="/BlackSpider.png"
                   alt="Spider-Man Hero Stance"
+                  preload
                   className="w-full max-w-[340px] sm:max-w-[380px] max-h-[58vh] object-contain drop-shadow-[0_15px_30px_rgba(225,29,72,0.4)] dark:drop-shadow-[0_15px_30px_rgba(255,255,255,0.15)]"
                 />
               </div>

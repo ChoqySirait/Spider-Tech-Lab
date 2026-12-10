@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Image from 'next/image';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
@@ -93,10 +94,12 @@ export default function PortfolioPage() {
             >
               <div>
                 <div className="h-48 w-full overflow-hidden relative bg-slate-900">
-                  <img 
-                    src={project.image} 
+                  <Image
+                    src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 640px) 310px, 360px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider text-rose-300 bg-[#0E1628]/90 border border-rose-500/50 px-3.5 py-1 rounded-full shadow-md font-mono">
                     {project.category}
@@ -140,10 +143,12 @@ export default function PortfolioPage() {
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-rose-500 animate-in fade-in zoom-in-95 duration-200">
             <div className="h-56 w-full relative bg-slate-900">
-              <img 
-                src={selectedProject.image} 
-                alt={selectedProject.title} 
-                className="w-full h-full object-cover"
+              <Image
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 512px"
+                className="object-cover"
               />
               <button 
                 onClick={() => setSelectedProject(null)}
