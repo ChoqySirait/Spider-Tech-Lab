@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Experience & Education',
+  title: 'Resume',
   description:
-    'Leadership, mentoring, and student organization experience of Choqy Pananda Sirait at Institut Teknologi Del, including MPM, Abang Asuh, DELPRO, and Del Data Science Club.',
+    'Campus organization, mentoring, and leadership experience of Choqy Pananda Sirait at Institut Teknologi Del.',
   openGraph: {
-    title: 'Experience & Education | Choqy Pananda Sirait',
+    title: 'Resume | Choqy Pananda Sirait',
     description:
-      'Leadership, mentoring, and student organization experience of Choqy Pananda Sirait at Institut Teknologi Del.',
+      'Campus organization, mentoring, and leadership experience of Choqy Pananda Sirait at Institut Teknologi Del.',
   },
 };
 

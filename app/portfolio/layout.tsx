@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Projects & Portfolio',
+  title: 'Portfolio',
   description:
-    'Featured software engineering, cybersecurity, and UI/UX projects by Choqy Pananda Sirait, including SecurAI, SupplySync, TRIPORIA, and SIFITE.',
+    'Academic and personal software projects by Choqy Pananda Sirait, including web applications, UI/UX prototypes, and system design work.',
   openGraph: {
-    title: 'Projects & Portfolio | Choqy Pananda Sirait',
+    title: 'Portfolio | Choqy Pananda Sirait',
     description:
-      'Featured software engineering, cybersecurity, and UI/UX projects by Choqy Pananda Sirait.',
+      'Academic and personal software projects by Choqy Pananda Sirait.',
   },
 };
 

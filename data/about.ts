@@ -8,8 +8,8 @@ export const ABOUT_PROFILE: AboutProfile = {
   educationPrefix: 'I am an Information Systems student at ',
   institutionName: 'Del Institute of Technology (IT Del)',
   educationSuffix:
-    ' focusing on fullstack web development, systems analysis, and relational database design.',
-  bio: 'Currently a 5th-semester Bachelor of Information Systems student (GPA: 3.42 / 4.00), accustomed to translating system requirements (SyRS) and data models (ERD, DFD) into structured web applications with REST API integration and SQL-based CRUD operations.',
+    ' interested in web application development, system analysis, and relational database design.',
+  bio: 'I am currently in my 5th semester (GPA: 3.42 / 4.00), practicing how to turn system requirements (SyRS) and data models (ERD, DFD) into working web applications with REST APIs and SQL databases.',
   actions: {
     primary: {
       label: 'View Portfolio',
@@ -48,21 +48,21 @@ export const CURRENT_FOCUS_ITEMS: CurrentFocusItem[] = [
   {
     title: 'Software Development',
     description:
-      'Strengthening programming fundamentals, object-oriented design, problem-solving, and maintainable application development.',
+      'Practicing programming fundamentals, object-oriented programming, and problem-solving through coursework and personal projects.',
   },
   {
     title: 'Web Development',
     description:
-      'Building responsive web applications and exploring how frontend, backend APIs, authentication, and databases work together.',
+      'Building web applications and learning how frontend, backend APIs, authentication, and databases work together.',
   },
   {
     title: 'Cybersecurity & Network Security',
     description:
-      'Exploring security fundamentals, network traffic analysis, threat awareness, and secure application practices.',
+      'Learning network security fundamentals, traffic analysis, and ways to build safer applications.',
   },
   {
     title: 'System Analysis & Software Quality',
     description:
-      'Translating requirements into SyRS, BPMN, ERD, and DFD models, while learning how testing improves software quality.',
+      'Working with SyRS, BPMN, ERD, and DFD, while learning how software testing helps improve application quality.',
   },
 ];

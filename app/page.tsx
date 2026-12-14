@@ -46,10 +46,10 @@ export default function HomePage() {
 
             <ScrollReveal delayClass="delay-100">
               <p className="text-white text-sm sm:text-base lg:text-lg font-extrabold leading-snug mb-2 max-w-xl">
-                Building practical web solutions while exploring cybersecurity.
+                Interested in software development, web technologies, and cybersecurity.
               </p>
               <p className="text-slate-200 text-xs sm:text-sm font-bold leading-relaxed mb-4 max-w-xl">
-                I&apos;m an Information Systems student interested in web development, system analysis, and cybersecurity. I enjoy turning ideas into clear, useful, and maintainable applications.
+                I am an Information Systems student at Institut Teknologi Del. I enjoy learning how applications are designed and developed, working with databases, and exploring different areas of technology through coursework and personal projects.
               </p>
             </ScrollReveal>
 

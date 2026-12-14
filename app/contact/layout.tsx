@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Me',
-  description:
-    'Connect directly with Choqy Pananda Sirait via WhatsApp or email for software development, systems analysis, and project collaboration.',
+  title: 'Contact',
+  description: 'Get in touch with Choqy Pananda Sirait via WhatsApp or email.',
   openGraph: {
-    title: 'Contact Me | Choqy Pananda Sirait',
-    description:
-      'Connect directly with Choqy Pananda Sirait via WhatsApp or email for project collaboration.',
+    title: 'Contact | Choqy Pananda Sirait',
+    description: 'Get in touch with Choqy Pananda Sirait via WhatsApp or email.',
   },
 };
 

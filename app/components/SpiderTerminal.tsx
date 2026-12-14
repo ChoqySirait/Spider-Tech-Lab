@@ -26,26 +26,26 @@ interface TerminalEntry {
 }
 
 const COMMAND_LIST: Array<{ name: string; summary: string }> = [
-  { name: 'help', summary: 'List all available portfolio commands.' },
-  { name: 'whoami', summary: 'Display owner profile and introduction.' },
-  { name: 'skills', summary: 'List technical skills grouped by category.' },
-  { name: 'projects', summary: 'List all featured portfolio projects.' },
-  { name: 'experience', summary: 'Display leadership and organization history.' },
-  { name: 'education', summary: 'Display verified academic background.' },
-  { name: 'resume', summary: 'Open or download the current CV PDF.' },
-  { name: 'contact', summary: 'Show WhatsApp and email contact options.' },
-  { name: 'github', summary: 'Open verified GitHub profile.' },
-  { name: 'theme', summary: 'Show active suit theme.' },
-  { name: 'theme toggle', summary: 'Switch between Classic Suit and Symbiote.' },
+  { name: 'help', summary: 'Show available commands.' },
+  { name: 'whoami', summary: 'Show my profile and introduction.' },
+  { name: 'skills', summary: 'List technical skills by category.' },
+  { name: 'projects', summary: 'List portfolio projects and links.' },
+  { name: 'experience', summary: 'Show campus organization and mentoring experience.' },
+  { name: 'education', summary: 'Show education details.' },
+  { name: 'resume', summary: 'Open or download my CV (PDF).' },
+  { name: 'contact', summary: 'Show WhatsApp and email links.' },
+  { name: 'github', summary: 'Open my GitHub profile.' },
+  { name: 'theme', summary: 'Check the current theme.' },
+  { name: 'theme toggle', summary: 'Switch between Classic Suit and Symbiote themes.' },
   { name: 'clear', summary: 'Clear terminal output and session history.' },
-  { name: 'exit', summary: 'Close the portfolio console.' },
+  { name: 'exit', summary: 'Close this console.' },
 ];
 
 const QUICK_COMMANDS = ['whoami', 'skills', 'projects', 'experience', 'resume', 'contact'] as const;
 
 const INITIAL_HISTORY: TerminalEntry[] = [
-  { output: "SPIDER-TECH LAB // PORTFOLIO CONSOLE v3.0" },
-  { output: 'Type "help" or select a quick command below to explore.' },
+  { output: 'Welcome to Spider-Tech Lab.' },
+  { output: 'Explore my profile, projects, skills, and experience using the available commands.' },
 ];
 
 export default function SpiderTerminal({ isOpen, onClose }: SpiderTerminalProps) {

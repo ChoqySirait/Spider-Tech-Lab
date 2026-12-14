@@ -22,7 +22,7 @@ A personal web portfolio built with Next.js App Router, React, TypeScript, and T
 
 ## About the Project
 
-**Spider-Tech Lab** showcases the academic background, software engineering projects, leadership experience, and technical credentials of **Choqy Pananda Sirait**, an Information Systems student at Institut Teknologi Del (IT Del). The site balances a distinctive themed presentation with clean separation between static content modules and UI rendering components.
+**Spider-Tech Lab** is the personal portfolio of **Choqy Pananda Sirait**, an Information Systems student at Institut Teknologi Del (IT Del). It presents coursework and personal software projects, campus organization experience, technical skills, and certificates, with static portfolio data separated from UI components.
 
 ---
 

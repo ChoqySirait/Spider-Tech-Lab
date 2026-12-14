@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Certifications & Recognition',
+  title: 'Certifications',
   description:
-    'Verified programming credentials, leadership certificates, and seminar participation records of Choqy Pananda Sirait.',
+    'Programming certificates, student leadership awards, and seminar participation records of Choqy Pananda Sirait.',
   openGraph: {
-    title: 'Certifications & Recognition | Choqy Pananda Sirait',
+    title: 'Certifications | Choqy Pananda Sirait',
     description:
-      'Verified programming credentials, leadership certificates, and seminar participation records of Choqy Pananda Sirait.',
+      'Programming certificates, student leadership awards, and seminar participation records of Choqy Pananda Sirait.',
   },
 };
 

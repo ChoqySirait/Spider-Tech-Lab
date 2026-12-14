@@ -164,6 +164,8 @@ Verified commits on `main` (prior to this documentation commit):
 - `89e8ec2` — `chore(repo): clean stale configuration and development instructions` (Removed stale `app/ProjectCard.tsx` include in `tsconfig.json` and obsolete `UpdateWEB.txt`)
 - `b205d9f` — `feat(terminal): enhance interactive portfolio console` (SpiderTerminal v3 with centralized data, history, Tab autocomplete, quick commands, theme toggle)
 - `0345854` — `feat(site): enhance homepage and global navigation` (Homepage positioning & `Current Focus`, `Footer.tsx`, `BackToTop.tsx`, skip-to-content)
+- `28239a3` — `docs(site): document interactive portfolio experience` (`README.md`, `docs/README.md`)
+- `f1761fb` — `content(home): broaden current learning focus` (`data/about.ts`, `docs/README.md`)
 
 ---
 
@@ -179,7 +181,7 @@ Verified commits on `main` (prior to this documentation commit):
 
 ## J. Validation & SEO / Performance Notes
 
-- **SEO & Social Sharing**: `app/layout.tsx` sets `lang="en"`, title template (`%s | Choqy Pananda Sirait`), Open Graph, Twitter `summary_large_image`, keywords, and robots. Route-specific metadata is exported via `app/about/page.tsx` and `layout.tsx` files for `/portfolio`, `/resume`, `/certifications`, and `/contact`. `app/opengraph-image.tsx` generates a `1200×630` PNG using `public/LogoChoqy.png`. `app/robots.ts` allows `/`.
+- **SEO & Social Sharing**: `app/layout.tsx` sets `lang="en"`, default title `Choqy Pananda Sirait | Portfolio`, title template (`%s | Choqy Pananda Sirait`), Open Graph, Twitter `summary_large_image`, keywords, and robots. Route-specific metadata sets concise titles (`About`, `Portfolio`, `Resume`, `Certifications`, `Contact`) via `app/about/page.tsx` and `layout.tsx` files for `/portfolio`, `/resume`, `/certifications`, and `/contact`. `app/opengraph-image.tsx` generates a `1200×630` PNG using `public/LogoChoqy.png`. `app/robots.ts` allows `/`.
 - **Image Optimization**: `SpiderImage.tsx` (with `preload` on the hero) and `app/portfolio/page.tsx` (cards and modal with `fill` and `sizes`) now use Next.js `<Image>`, eliminating all `@next/next/no-img-element` warnings. Certificate modal images use `<Image unoptimized>` with `object-contain` to preserve full document legibility.
 - **Lighthouse**: Not executed (`lighthouse` CLI is not installed in this environment; no scores invented).
 - **Commands**:

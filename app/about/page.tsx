@@ -7,13 +7,13 @@ import SectionBadge from '../components/SectionBadge';
 import { ABOUT_PROFILE, TECH_STACKS } from '@/data/about';
 
 export const metadata: Metadata = {
-  title: 'About Me',
+  title: 'About',
   description:
-    'Academic background, GPA, and technical skill stack of Choqy Pananda Sirait, 5th-semester Information Systems student at Institut Teknologi Del.',
+    'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait, an Information Systems student at Institut Teknologi Del.',
   openGraph: {
-    title: 'About Me | Choqy Pananda Sirait',
+    title: 'About | Choqy Pananda Sirait',
     description:
-      'Academic background, GPA, and technical skill stack of Choqy Pananda Sirait at Institut Teknologi Del.',
+      'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait at Institut Teknologi Del.',
   },
 };
 

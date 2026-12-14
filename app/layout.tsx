@@ -3,9 +3,9 @@ import './globals.css';
 import ClientShell from './components/ClientShell';
 import { ThemeProvider } from './context/ThemeContext';
 
-const SITE_TITLE = 'Spider-Tech Lab | Choqy Pananda Sirait';
+const SITE_TITLE = 'Choqy Pananda Sirait | Portfolio';
 const SITE_DESCRIPTION =
-  'Explore the personal portfolio of Choqy Pananda Sirait, featuring fullstack web development projects, systems analysis, academic experience, and verified credentials.';
+  'Personal portfolio of Choqy Pananda Sirait, an Information Systems student at Institut Teknologi Del, featuring web and software projects, coursework, and campus experience.';
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     'Information Systems',
     'Institut Teknologi Del',
     'Next.js',
-    'Fullstack Developer',
+    'Software Development',
+    'Web Development',
     'System Analysis',
   ],
   icons: {
