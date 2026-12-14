@@ -1,4 +1,4 @@
-import type { AboutProfile, TechStackCategory } from '@/types/about';
+import type { AboutProfile, CurrentFocusItem, TechStackCategory } from '@/types/about';
 import { createWhatsAppUrl } from '@/lib/contact';
 
 /** Static profile and education summary displayed on the About page. */
@@ -40,5 +40,25 @@ export const TECH_STACKS: TechStackCategory[] = [
   {
     category: 'Core Concepts',
     items: ['REST API', 'Object-Oriented Programming (OOP)', 'Relational Database Design', 'CRUD Operations'],
+  },
+];
+
+/** Current learning and exploration focus areas displayed on the homepage. */
+export const CURRENT_FOCUS_ITEMS: CurrentFocusItem[] = [
+  {
+    title: 'Cybersecurity Fundamentals',
+    description: 'Exploring threat triage workflows, security concepts, and defensive fundamentals.',
+  },
+  {
+    title: 'Network Security',
+    description: 'Studying traffic inspection, HTTP/TCP protocols, and network security principles.',
+  },
+  {
+    title: 'Secure Web Development',
+    description: 'Building fullstack web applications with authentication, validation, and clean architecture.',
+  },
+  {
+    title: 'System Analysis & Design',
+    description: 'Modeling requirements (SyRS), BPMN workflows, and relational database structures.',
   },
 ];

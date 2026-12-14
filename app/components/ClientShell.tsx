@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SpiderTerminal from './SpiderTerminal';
+import Footer from './Footer';
+import BackToTop from './BackToTop';
 import { useTheme } from '../context/ThemeContext';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
@@ -105,6 +107,12 @@ export default function ClientShell({ children }: { children: React.ReactNode })
 
   return (
     <div onClick={handleGlobalClick} className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-web-grid">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-rose-600 dark:focus:bg-slate-800 focus:text-white focus:font-black focus:text-xs focus:uppercase focus:tracking-wider focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        Skip to main content
+      </a>
       
       {/* Interactive Custom Cursor Following Ring (Spider-Sense Circle) */}
       <div
@@ -262,7 +270,15 @@ export default function ClientShell({ children }: { children: React.ReactNode })
       </header>
 
       {/* Content Container */}
-      <div className="flex-1 w-full">{children}</div>
+      <div id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
+        {children}
+      </div>
+
+      {/* Global Footer */}
+      <Footer />
+
+      {/* Back to Top */}
+      <BackToTop />
 
       {/* Terminal */}
       <SpiderTerminal isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />

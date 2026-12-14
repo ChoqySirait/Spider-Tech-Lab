@@ -24,3 +24,9 @@ export interface TechStackCategory {
   category: string;
   items: string[];
 }
+
+/** Concise current learning focus item displayed on the homepage. */
+export interface CurrentFocusItem {
+  title: string;
+  description: string;
+}
