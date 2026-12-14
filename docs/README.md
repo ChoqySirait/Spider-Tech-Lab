@@ -63,7 +63,7 @@ Spider-Tech-Lab/
 │   └── robots.ts                    # Search engine crawl rules (allow: /)
 ├── data/                            # Centralized static portfolio data
 ├── types/                           # TypeScript contracts for data modules
-├── lib/                             # Shared utilities (contact.ts)
+├── lib/                             # Shared utilities (contact.ts, usePrefersReducedMotion.ts)
 ├── public/                          # LogoChoqy.png, CV PDF, project covers, certificate images
 ├── docs/README.md                   # This internal handoff document
 └── README.md                        # Public-facing repository README
@@ -158,6 +158,8 @@ Verified commits on `main` (prior to this documentation commit):
 - `f43ed38` — `feat(seo): improve page metadata and social sharing` (`app/layout.tsx`, route layouts/metadata, `app/opengraph-image.tsx`, `app/robots.ts`)
 - `9b5519d` — `perf(images): optimize portfolio image delivery` (`SpiderImage.tsx`, `app/page.tsx`, `app/portfolio/page.tsx`)
 - `b3ba723` — `docs(readme): rewrite public project documentation` (`README.md`)
+- `42d75e2` — `docs(project): improve internal development documentation` (`docs/README.md`)
+- `9971ace` — `fix(a11y): improve modal and animation accessibility` (Project & Terminal modal dialog/focus/scroll-lock, `prefers-reduced-motion` via `lib/usePrefersReducedMotion.ts` and `app/globals.css`)
 
 ---
 
@@ -167,7 +169,7 @@ Verified commits on `main` (prior to this documentation commit):
 - One meaningful activity per commit; review `git diff --cached` before committing.
 - Never push to GitHub without explicit permission.
 - Inspect `git status` before starting and keep the working tree clean after each task.
-- Never discard or overwrite the owner's uncommitted changes without confirmation.
+- Never discard or overwrite the owner's uncommitted changes without confirmation, and avoid destructive `git reset` / `git push` commands.
 
 ---
 
