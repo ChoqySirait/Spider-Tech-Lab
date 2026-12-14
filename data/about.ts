@@ -46,19 +46,23 @@ export const TECH_STACKS: TechStackCategory[] = [
 /** Current learning and exploration focus areas displayed on the homepage. */
 export const CURRENT_FOCUS_ITEMS: CurrentFocusItem[] = [
   {
-    title: 'Cybersecurity Fundamentals',
-    description: 'Exploring threat triage workflows, security concepts, and defensive fundamentals.',
+    title: 'Software Development',
+    description:
+      'Strengthening programming fundamentals, object-oriented design, problem-solving, and maintainable application development.',
   },
   {
-    title: 'Network Security',
-    description: 'Studying traffic inspection, HTTP/TCP protocols, and network security principles.',
+    title: 'Web Development',
+    description:
+      'Building responsive web applications and exploring how frontend, backend APIs, authentication, and databases work together.',
   },
   {
-    title: 'Secure Web Development',
-    description: 'Building fullstack web applications with authentication, validation, and clean architecture.',
+    title: 'Cybersecurity & Network Security',
+    description:
+      'Exploring security fundamentals, network traffic analysis, threat awareness, and secure application practices.',
   },
   {
-    title: 'System Analysis & Design',
-    description: 'Modeling requirements (SyRS), BPMN workflows, and relational database structures.',
+    title: 'System Analysis & Software Quality',
+    description:
+      'Translating requirements into SyRS, BPMN, ERD, and DFD models, while learning how testing improves software quality.',
   },
 ];

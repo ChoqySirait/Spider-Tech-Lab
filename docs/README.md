@@ -107,7 +107,7 @@ Static content is decoupled from page components so content updates do not risk 
 ## F. Contact Flow
 
 - **`lib/contact.ts`**: Centralizes `WHATSAPP_NUMBER`, `CONTACT_EMAIL` (`choqypenandasirait@gmail.com`), `DEFAULT_WHATSAPP_MESSAGE`, and `createWhatsAppUrl(message)` (using `encodeURIComponent`).
-- **Homepage & Current Focus (`app/page.tsx`, `data/about.ts`)**: Primary CTAs ordered as `Explore Projects` (`/portfolio`), `Download CV` (`/CV_Choqy_Pananda_Sirait.pdf`), and `Contact Me` (WhatsApp), alongside preserved `GitHub`, `LinkedIn`, and `Email` links, plus a 4-card `Current Focus` section (`CURRENT_FOCUS_ITEMS` in `data/about.ts`).
+- **Homepage & Current Focus (`app/page.tsx`, `data/about.ts`)**: Primary CTAs ordered as `Explore Projects` (`/portfolio`), `Download CV` (`/CV_Choqy_Pananda_Sirait.pdf`), and `Contact Me` (WhatsApp), alongside preserved `GitHub`, `LinkedIn`, and `Email` links, plus a 4-card `Current Focus` section (`CURRENT_FOCUS_ITEMS` in `data/about.ts`: `Software Development`, `Web Development`, `Cybersecurity & Network Security`, `System Analysis & Software Quality`).
 - **About (`data/about.ts` / `app/about/page.tsx`)**: Secondary `Contact Me` button uses `createWhatsAppUrl()` (`isExternal: true`), while `View Portfolio` navigates internally.
 - **Contact Page (`app/contact/page.tsx`)**: Form inputs (`Full Name`, `Subject / Topic`, `Message`) have `sr-only` labels, validate non-empty trimmed values, and submit via `Continue to WhatsApp` to `createWhatsAppUrl(...)`. `Copy Email` remains preserved.
 
