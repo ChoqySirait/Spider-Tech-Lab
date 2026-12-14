@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -12,6 +13,7 @@ const HOVER_TRANSITION = 'transform 0.1s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
 const LEAVE_TRANSITION = 'transform 0.6s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
 
 export default function TiltCard({ children, className = '' }: TiltCardProps) {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
@@ -25,6 +27,7 @@ export default function TiltCard({ children, className = '' }: TiltCardProps) {
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
     const card = cardRef.current;
     if (!card) return;
 

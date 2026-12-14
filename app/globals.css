@@ -118,3 +118,20 @@ html, body {
   color: #f43f5e;
   filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.9));
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-spiderman-hero,
+  .animate-terminal-pulse,
+  .animate-web-flicker,
+  .click-ripple {
+    animation: none !important;
+  }
+
+  .click-ripple {
+    display: none;
+  }
+}

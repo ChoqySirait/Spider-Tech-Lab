@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SpiderTerminal from './SpiderTerminal';
 import { useTheme } from '../context/ThemeContext';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { theme, toggleTheme, mounted } = useTheme();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [ripples, setRipples] = useState<Array<{ x: number; y: number; id: number }>>([]);
@@ -18,6 +20,13 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const rippleTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      if (cursorRef.current) {
+        cursorRef.current.style.opacity = '0';
+      }
+      return;
+    }
+
     let rafId: number | null = null;
     let latestX = -100;
     let latestY = -100;
@@ -59,7 +68,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const timers = rippleTimersRef.current;
@@ -79,6 +88,8 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   ];
 
   const handleGlobalClick = (e: React.MouseEvent) => {
+    if (prefersReducedMotion) return;
+
     const newRipple = {
       x: e.clientX,
       y: e.clientY,
@@ -181,17 +192,20 @@ export default function ClientShell({ children }: { children: React.ReactNode })
 
             {/* Tombol Terminal */}
             <button
+              type="button"
               onClick={() => setIsTerminalOpen(true)}
+              aria-label="Open Peter's Tech Lab Terminal"
               className="ml-2 bg-slate-950 hover:bg-rose-600 dark:hover:bg-slate-800 text-rose-400 dark:text-slate-300 hover:text-white font-mono text-xs font-extrabold px-3.5 py-2 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-1.5 border border-rose-900/50 dark:border-slate-800 cursor-pointer animate-terminal-pulse"
               title="Open Peter's Tech Lab Terminal"
             >
-              <span>[&gt;_]</span>
+              <span aria-hidden="true">[&gt;_]</span>
             </button>
           </nav>
 
           {/* Mobile Menu Nav */}
           <div className="flex items-center gap-2 md:hidden">
             <button
+              type="button"
               onClick={toggleTheme}
               className="p-2 rounded-xl bg-slate-800 text-amber-400 border border-slate-700"
               aria-label="Toggle Theme Mobile"
@@ -200,15 +214,20 @@ export default function ClientShell({ children }: { children: React.ReactNode })
             </button>
 
             <button
+              type="button"
               onClick={() => setIsTerminalOpen(true)}
+              aria-label="Open Peter's Tech Lab Terminal"
               className="bg-slate-950 text-rose-400 dark:text-slate-300 font-mono text-xs font-bold px-3 py-2 rounded-xl border border-rose-900/50 dark:border-slate-800"
             >
-              [&gt;_]
+              <span aria-hidden="true">[&gt;_]</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-white focus:outline-none"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="p-2 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

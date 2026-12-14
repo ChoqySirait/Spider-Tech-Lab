@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import ScrollReveal from '../components/ScrollReveal';
 import TiltCard from '../components/TiltCard';
@@ -12,6 +12,56 @@ export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryFilter>('All');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const openProjectModal = (project: ProjectItem, trigger: HTMLButtonElement) => {
+    triggerRef.current = trigger;
+    setSelectedProject(project);
+  };
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setSelectedProject(null);
+        return;
+      }
+
+      if (event.key === 'Tab' && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      triggerRef.current?.focus();
+    };
+  }, [selectedProject]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -127,7 +177,7 @@ export default function PortfolioPage() {
               <div className="p-6 pt-0 border-t border-rose-900/40 mt-2">
                 <button
                   type="button"
-                  onClick={() => setSelectedProject(project)}
+                  onClick={(e) => openProjectModal(project, e.currentTarget)}
                   className="w-full mt-4 bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-rose-600/40 hover:shadow-rose-500/70 border border-rose-400/30 transition-all duration-200 active:scale-95 cursor-pointer"
                 >
                   View Details
@@ -140,8 +190,18 @@ export default function PortfolioPage() {
 
       {/* Modal Detail Proyek */}
       {selectedProject && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-rose-500 animate-in fade-in zoom-in-95 duration-200">
+        <div
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        >
+          <div
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-rose-500 animate-in fade-in zoom-in-95 duration-200"
+          >
             <div className="h-56 w-full relative bg-slate-900">
               <Image
                 src={selectedProject.image}
@@ -150,7 +210,9 @@ export default function PortfolioPage() {
                 sizes="(max-width: 640px) 100vw, 512px"
                 className="object-cover"
               />
-              <button 
+              <button
+                ref={closeButtonRef}
+                type="button"
                 onClick={() => setSelectedProject(null)}
                 className="absolute top-4 right-4 bg-rose-600 text-white rounded-full w-9 h-9 flex items-center justify-center font-black text-sm shadow-md transition-all active:scale-90 cursor-pointer"
                 aria-label="Close Modal"
@@ -164,7 +226,7 @@ export default function PortfolioPage() {
                 {selectedProject.category}
               </span>
               
-              <h2 className="text-xl font-black text-white mt-3 mb-3">
+              <h2 id="project-modal-title" className="text-xl font-black text-white mt-3 mb-3">
                 {selectedProject.title}
               </h2>
               
@@ -203,6 +265,7 @@ export default function PortfolioPage() {
                 )}
 
                 <button
+                  type="button"
                   onClick={() => setSelectedProject(null)}
                   className="px-6 bg-[#0E1628] text-white font-black text-xs uppercase tracking-wider py-3.5 rounded-xl border border-rose-500/50 cursor-pointer"
                 >
