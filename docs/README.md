@@ -86,14 +86,15 @@ Static content is decoupled from page components so content updates do not risk 
 
 ## E. Component Responsibilities
 
-- **`ClientShell.tsx`**: Global sticky navbar, mobile drawer, theme toggle, `[>_]` terminal trigger, click ripples (with `rippleTimersRef` unmount cleanup), custom desktop cursor ring updated via `cursorRef` + `requestAnimationFrame` (zero per-mousemove React re-renders), and the theme-aware spider brand logo (`public/LogoChoqy.png`, `1408×480` alpha-masked `<span>` in `#C71936` Classic Suit / `#E7E9EF` Symbiote, `30×88px` mobile / `36×106px` desktop, `motion-reduce` support).
-- **`TiltCard.tsx`**: 3D pointer-tilt and radial glare card wrapper updating `cardRef` and `glareRef` via `requestAnimationFrame` with zero-dimension bounds guards (`rect.width === 0 || rect.height === 0`).
-- **`ScrollReveal.tsx`**: One-time `IntersectionObserver` (`threshold: 0.15`) reveal wrapper that disconnects on reveal and unmount.
-- **`TypewriterLoop.tsx`**: Continuous typing/deleting loop using a single `setTimeout` per state transition (`2500ms` full-text pause, `500ms` restart pause, `35ms` delete, `70ms` type) cleared on unmount.
-- **`TypewriterTitle.tsx`**: Single-pass page header typewriter with typing and cursor-hide timer cleanup.
+- **`ClientShell.tsx`**: Global sticky navbar, mobile drawer, theme toggle, `[>_]` terminal trigger, skip-to-content link (`#main-content`), global `Footer`, `BackToTop`, click ripples (with `rippleTimersRef` unmount cleanup), custom desktop cursor ring updated via `cursorRef` + `requestAnimationFrame`, and the theme-aware spider brand logo (`public/LogoChoqy.png`, `1408×480` alpha-masked `<span>` in `#C71936` Classic Suit / `#E7E9EF` Symbiote, `30×88px` mobile / `36×106px` desktop, `motion-reduce` support).
+- **`Footer.tsx`**: Global responsive footer rendered in `ClientShell` with brand logo, 6-route navigation links, Connect links (`GitHub`, `LinkedIn`, `WhatsApp`, `Email` via `lib/contact.ts`), and dynamic copyright year.
+- **`BackToTop.tsx`**: Scroll-aware button (`window.scrollY > 320` via `rAF`, passive scroll listener) that scrolls to top respecting `prefers-reduced-motion`.
+- **`TiltCard.tsx`**: 3D pointer-tilt and radial glare card wrapper updating `cardRef` and `glareRef` via `requestAnimationFrame` with zero-dimension bounds guards (`rect.width === 0 || rect.height === 0`) and `usePrefersReducedMotion()` opt-out.
+- **`ScrollReveal.tsx`**: One-time `IntersectionObserver` (`threshold: 0.15`) reveal wrapper that disconnects on reveal/unmount and renders immediately visible under `prefers-reduced-motion`.
+- **`TypewriterLoop.tsx` / `TypewriterTitle.tsx`**: Single-timer typewriter animations that clean up timers on unmount and render static full text under `prefers-reduced-motion`.
 - **`SpiderImage.tsx`**: Theme-aware Next.js `<Image>` wrapper (`useTheme()`), supporting `preload` (used on homepage hero) and responsive `sizes`.
 - **`SectionBadge.tsx`**: Stateless pulsing section header badge.
-- **`SpiderTerminal.tsx`**: Interactive `[>_]` command console modal (`help`, `whoami`, `securai`, `skills`, `projects`, `clear`, `exit`).
+- **`SpiderTerminal.tsx`**: SpiderTerminal v3 interactive portfolio console modal (`role="dialog"`, `aria-modal="true"`, `aria-live="polite"`, focus trap/restoration, `Escape` & backdrop close, scroll lock). Uses an explicit command whitelist (`help`, `whoami`, `skills`, `projects`, `experience`, `education`, `resume`, `contact`, `github`, `theme`, `theme toggle`, `clear`, `exit`) backed by `data/about.ts`, `data/projects.ts`, `data/experiences.ts`, `lib/contact.ts`, and `ThemeContext` — no shell execution, `eval`, or filesystem access. Supports clickable quick commands, in-memory `ArrowUp`/`ArrowDown` history, and `Tab` autocomplete.
 
 ### Certificate Preview Modal (`app/certifications/page.tsx`)
 
@@ -106,7 +107,7 @@ Static content is decoupled from page components so content updates do not risk 
 ## F. Contact Flow
 
 - **`lib/contact.ts`**: Centralizes `WHATSAPP_NUMBER`, `CONTACT_EMAIL` (`choqypenandasirait@gmail.com`), `DEFAULT_WHATSAPP_MESSAGE`, and `createWhatsAppUrl(message)` (using `encodeURIComponent`).
-- **Homepage (`app/page.tsx`)**: `CONTACT ME` opens `createWhatsAppUrl()` in a new tab (`target="_blank" rel="noopener noreferrer"`); `EMAIL`, `GITHUB`, `LINKEDIN`, and `DOWNLOAD CV` remain preserved.
+- **Homepage & Current Focus (`app/page.tsx`, `data/about.ts`)**: Primary CTAs ordered as `Explore Projects` (`/portfolio`), `Download CV` (`/CV_Choqy_Pananda_Sirait.pdf`), and `Contact Me` (WhatsApp), alongside preserved `GitHub`, `LinkedIn`, and `Email` links, plus a 4-card `Current Focus` section (`CURRENT_FOCUS_ITEMS` in `data/about.ts`).
 - **About (`data/about.ts` / `app/about/page.tsx`)**: Secondary `Contact Me` button uses `createWhatsAppUrl()` (`isExternal: true`), while `View Portfolio` navigates internally.
 - **Contact Page (`app/contact/page.tsx`)**: Form inputs (`Full Name`, `Subject / Topic`, `Message`) have `sr-only` labels, validate non-empty trimmed values, and submit via `Continue to WhatsApp` to `createWhatsAppUrl(...)`. `Copy Email` remains preserved.
 
@@ -160,6 +161,9 @@ Verified commits on `main` (prior to this documentation commit):
 - `b3ba723` — `docs(readme): rewrite public project documentation` (`README.md`)
 - `42d75e2` — `docs(project): improve internal development documentation` (`docs/README.md`)
 - `9971ace` — `fix(a11y): improve modal and animation accessibility` (Project & Terminal modal dialog/focus/scroll-lock, `prefers-reduced-motion` via `lib/usePrefersReducedMotion.ts` and `app/globals.css`)
+- `89e8ec2` — `chore(repo): clean stale configuration and development instructions` (Removed stale `app/ProjectCard.tsx` include in `tsconfig.json` and obsolete `UpdateWEB.txt`)
+- `b205d9f` — `feat(terminal): enhance interactive portfolio console` (SpiderTerminal v3 with centralized data, history, Tab autocomplete, quick commands, theme toggle)
+- `0345854` — `feat(site): enhance homepage and global navigation` (Homepage positioning & `Current Focus`, `Footer.tsx`, `BackToTop.tsx`, skip-to-content)
 
 ---
 

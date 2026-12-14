@@ -30,11 +30,13 @@ A personal web portfolio built with Next.js App Router, React, TypeScript, and T
 
 - **Classic Suit & Symbiote Dual Themes**: Persistent light/dark theme switching via `ThemeContext` (`useSyncExternalStore` + `localStorage`).
 - **Theme-Aware Spider Logo**: Responsive navbar brand using `public/LogoChoqy.png` with CSS alpha-masking (`#C71936` in Classic Suit, `#E7E9EF` in Symbiote).
-- **Portfolio Carousel & Detail Modal**: Category-filtered project showcase (`All`, `Cybersecurity & AI`, `UI/UX & Product Design`, `Fullstack & Systems`) with full project detail modals and external repository/prototype links.
+- **Portfolio Carousel & Detail Modal**: Category-filtered project showcase (`All`, `Cybersecurity & AI`, `UI/UX & Product Design`, `Fullstack & Systems`) with accessible project detail modals and external repository/prototype links.
+- **Homepage & Current Focus**: Clear hero calls to action (`Explore Projects`, `Download CV`, `Contact Me`) and a `Current Focus` section highlighting active learning areas.
 - **Resume & Experience Timeline**: Horizontal card carousel for organizational leadership and mentoring experience.
 - **Certifications Grid & Preview Modal**: Responsive 1/2/3-column grid with an accessible in-page certificate preview modal (`View Certificate`) and external verification links (`Verify Credential`).
 - **Direct WhatsApp & Email Contact**: Centralized contact helper routing primary contact actions and form submissions to WhatsApp, alongside one-click email copying and homepage email access.
-- **Interactive Shell & Animations**: Embedded `[>_]` command console (`SpiderTerminal`), `TiltCard` pointer-tilt effects, `ScrollReveal` transitions, and typewriter animations.
+- **Interactive Portfolio Console (`[>_]`)**: SpiderTerminal v3 with whitelisted commands (`help`, `whoami`, `skills`, `projects`, `experience`, `education`, `resume`, `contact`, `github`, `theme`, `theme toggle`, `clear`, `exit`), clickable quick commands, in-session command history (`↑`/`↓`), and `Tab` autocomplete.
+- **Global Navigation & Accessibility**: Sticky navbar, global footer, skip-to-content link, scroll-aware Back to Top button, and `prefers-reduced-motion` support across animations.
 
 ---
 
@@ -65,7 +67,7 @@ Spider-Tech-Lab/
 ├── app/
 │   ├── about/             # About page & academic profile
 │   ├── certifications/    # Certifications grid & accessible preview modal
-│   ├── components/        # Reusable UI components (ClientShell, TiltCard, SpiderImage, etc.)
+│   ├── components/        # Reusable UI components (ClientShell, Footer, BackToTop, SpiderTerminal, TiltCard, etc.)
 │   ├── contact/           # WhatsApp contact form & email copy card
 │   ├── context/           # ThemeContext provider
 │   ├── portfolio/         # Project carousel & detail modal
