@@ -6,7 +6,7 @@
 
 **Personal Web Portfolio — Choqy Pananda Sirait**
 
-A personal web portfolio built with Next.js App Router, React, TypeScript, and Tailwind CSS. Designed with a Spider-Man-inspired visual identity featuring switchable **Classic Suit** (crimson and navy) and **Symbiote** (monochrome dark) themes, centralized portfolio data modules, and interactive UI components.
+A personal web portfolio built with Next.js App Router, React, TypeScript, and Tailwind CSS. Designed with a Spider-Man-inspired visual identity featuring switchable **Classic Suit** (crimson and navy) and **Symbiote** (monochrome dark) themes, the interactive pixel-spider mascot **Choukii**, centralized portfolio data modules, SEO structured data, and accessible UI components.
 
 ---
 
@@ -22,21 +22,23 @@ A personal web portfolio built with Next.js App Router, React, TypeScript, and T
 
 ## About the Project
 
-**Spider-Tech Lab** is the personal portfolio of **Choqy Pananda Sirait**, an Information Systems student at Institut Teknologi Del (IT Del). It presents coursework and personal software projects, campus organization experience, technical skills, and certificates, with static portfolio data separated from UI components.
+**Spider-Tech Lab** is the personal portfolio of **Choqy Pananda Sirait**, an Information Systems student at **Del Institute of Technology (IT Del)**. It presents coursework and personal software projects, campus organization experience, technical skills, and verified certificates, with static portfolio data separated from UI components.
 
 ---
 
 ## Website Features
 
-- **Classic Suit & Symbiote Dual Themes**: Persistent light/dark theme switching via `ThemeContext` (`useSyncExternalStore` + `localStorage`).
-- **Theme-Aware Spider Logo**: Responsive navbar brand using `public/LogoChoqy.png` with CSS alpha-masking (`#C71936` in Classic Suit, `#E7E9EF` in Symbiote).
-- **Portfolio Carousel & Detail Modal**: Category-filtered project showcase (`All`, `Cybersecurity & AI`, `UI/UX & Product Design`, `Fullstack & Systems`) with accessible project detail modals and external repository/prototype links.
-- **Homepage & Current Focus**: Clear hero calls to action (`Explore Projects`, `Download CV`, `Contact Me`) and a `Current Focus` section highlighting active learning areas.
-- **Resume & Experience Timeline**: Horizontal card carousel for organizational leadership and mentoring experience.
-- **Certifications Grid & Preview Modal**: Responsive 1/2/3-column grid with an accessible in-page certificate preview modal (`View Certificate`) and external verification links (`Verify Credential`).
+- **Flash-Free Dual Themes (Classic Suit & Symbiote)**: Persistent light/dark theme switching via `ThemeContext` (`useSyncExternalStore` + `useLayoutEffect` + `localStorage`), paired with a synchronous inline `<head>` script and `suppressHydrationWarning` so saved themes apply before first paint without flicker.
+- **Choukii — Interactive Pixel Spider Mascot**: Custom pixel-art spider (`app/components/spider/` + `lib/spiderBuddy.ts`) with pendulum/thread physics, safe-zone gutter positioning so it stays off page text, poke/drag/sleep/theme-swap reactions, contextual hover/focus hints via `data-spider-say`, peeking spiders on homepage `Current Focus` cards, and terminal commands (`spider`, `spider spin`, `spider hide`, `spider show`).
+- **Theme-Aware Spider Logo & Sticky Navbar**: Responsive navbar using `overflow-x: clip` for reliable sticky positioning and `public/LogoChoqy.png` with CSS alpha-masking (`#C71936` in Classic Suit, `#E7E9EF` in Symbiote).
+- **Filterable Animated Portfolio Grid & Detail Modal**: Responsive 1/2/3-column project grid with category filters (`All`, `Cybersecurity & AI`, `UI/UX & Product Design`, `Fullstack & Systems`), per-category counts, `aria-pressed` states, staggered entrance animations, and accessible project detail modals.
+- **Homepage & Current Focus**: Clear hero calls to action (`Explore Projects`, `Download CV`, `Contact Me`) and a 4-card `Current Focus` section with peeking spiders (`PeekCard`).
+- **Vertical Experience Timeline & CV Download**: Single-thread vertical timeline on `/resume` with pixel nodes, pulsing `Current` role indicators, and a direct `Download Full CV` action.
+- **Verified Certifications Grid & Preview Modal**: 3 verified credentials (`JavaScript Programming Certification`, `Student Leadership Program`, `Artificial Intelligence & Christian Faith Seminar`) with an accessible in-page certificate preview modal (`View Certificate`) and external verification links (`Verify Credential`).
 - **Direct WhatsApp & Email Contact**: Centralized contact helper routing primary contact actions and form submissions to WhatsApp, alongside one-click email copying and homepage email access.
-- **Interactive Portfolio Console (`[>_]`)**: SpiderTerminal v3 with whitelisted commands (`help`, `whoami`, `skills`, `projects`, `experience`, `education`, `resume`, `contact`, `github`, `theme`, `theme toggle`, `clear`, `exit`), clickable quick commands, in-session command history (`↑`/`↓`), and `Tab` autocomplete.
-- **Global Navigation & Accessibility**: Sticky navbar, global footer, skip-to-content link, scroll-aware Back to Top button, and `prefers-reduced-motion` support across animations.
+- **Interactive Portfolio Console (`[>_]` & `Ctrl + K`)**: SpiderTerminal with global `Ctrl + K` / `⌘ + K` toggle and backtick (`` ` ``) shortcut (ignored inside editable fields), whitelisted commands (`help`, `whoami`, `skills`, `projects`, `experience`, `education`, `resume`, `contact`, `github`, `theme`, `theme toggle`, `spider`, `spider spin`, `spider hide`, `spider show`, `clear`, `exit`), clickable quick commands, in-session history (`↑`/`↓`), and `Tab` autocomplete.
+- **SEO & Themed 404 Page**: Dynamic `SITE_URL` resolution (`NEXT_PUBLIC_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → `http://localhost:3000`), `metadataBase`, `/sitemap.xml`, `/robots.txt` with `Sitemap:` directive, schema.org `Person` JSON-LD, dynamic 1200×630 Open Graph image, and a themed Choukii 404 page (`app/not-found.tsx`).
+- **Accessibility & Motion Preferences**: Skip-to-content link, scroll-aware Back to Top button, dialog focus traps, and `prefers-reduced-motion` support across all animations.
 
 ---
 
@@ -52,7 +54,7 @@ Verified against `package.json`:
 
 | Technology | Version | Role |
 | :--- | :--- | :--- |
-| **Next.js** | `16.3.4` | App Router framework, metadata API, image optimization |
+| **Next.js** | `16.3.4` | App Router framework, metadata API, sitemap/robots, image optimization |
 | **React** | `19.2.8` | UI library |
 | **TypeScript** | `^5` | Static typing across pages, components, and data |
 | **Tailwind CSS** | `^4` (`4.3.3`) | Utility-first styling (`@tailwindcss/postcss`) |
@@ -66,19 +68,21 @@ Verified against `package.json`:
 Spider-Tech-Lab/
 ├── app/
 │   ├── about/             # About page & academic profile
-│   ├── certifications/    # Certifications grid & accessible preview modal
-│   ├── components/        # Reusable UI components (ClientShell, Footer, BackToTop, SpiderTerminal, TiltCard, etc.)
+│   ├── certifications/    # Verified certifications grid (3 entries) & preview modal
+│   ├── components/        # Shared UI components (ClientShell, Footer, BackToTop, SpiderTerminal, TiltCard, spider/*)
 │   ├── contact/           # WhatsApp contact form & email copy card
-│   ├── context/           # ThemeContext provider
-│   ├── portfolio/         # Project carousel & detail modal
-│   ├── resume/            # Experience & leadership carousel
-│   ├── layout.tsx         # Root layout & global SEO metadata
+│   ├── context/           # ThemeContext provider (flash-free useLayoutEffect sync)
+│   ├── portfolio/         # Filterable animated project grid & detail modal
+│   ├── resume/            # Vertical experience timeline & Download Full CV
+│   ├── layout.tsx         # Root layout, inline theme init script, metadataBase & Person JSON-LD
+│   ├── not-found.tsx      # Themed Choukii 404 page
 │   ├── opengraph-image.tsx# Dynamic 1200x630 Open Graph social preview
-│   ├── robots.ts          # Search engine indexing rules
-│   └── page.tsx           # Homepage hero section
+│   ├── robots.ts          # Search engine crawl rules + sitemap reference
+│   ├── sitemap.ts         # Dynamic XML sitemap for all public routes
+│   └── page.tsx           # Homepage hero & Current Focus PeekCards
 ├── data/                  # Centralized portfolio content modules
 ├── types/                 # TypeScript interfaces for portfolio content
-├── lib/                   # Shared utilities (WhatsApp & email contact helpers)
+├── lib/                   # Shared utilities (contact.ts, site.ts, spiderBuddy.ts, usePrefersReducedMotion.ts)
 ├── public/                # Static assets (logo, project images, CV PDF, certificates)
 └── docs/                  # Internal engineering handoff documentation
 ```
@@ -92,6 +96,10 @@ Spider-Tech-Lab/
 - **Node.js** (tested on `v24.22.1`)
 - **npm** (tested on `11.19.1`)
 - **Git**
+
+### Environment Variables (Optional)
+
+- `NEXT_PUBLIC_SITE_URL`: Overrides the canonical origin used for `metadataBase`, `/sitemap.xml`, `/robots.txt`, and `Person` JSON-LD (e.g. `https://example.com`). When omitted on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used automatically; locally it falls back to `http://localhost:3000`.
 
 ### Installation & Local Development
 
