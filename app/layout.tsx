@@ -6,6 +6,8 @@ import { ThemeProvider } from './context/ThemeContext';
 const SITE_TITLE = 'Choqy Pananda Sirait | Portfolio';
 const SITE_DESCRIPTION =
   'Personal portfolio of Choqy Pananda Sirait, an Information Systems student at Del Institute of Technology, featuring web and software projects, coursework, and campus experience.';
+const THEME_INIT_SCRIPT =
+  "(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}})()";
 
 export const metadata: Metadata = {
   title: {
@@ -55,7 +57,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="bg-[#F8F9FA] dark:bg-[#090D1A] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-rose-600 selection:text-white flex flex-col min-h-screen bg-web-grid relative transition-colors duration-300">
         <ThemeProvider>
           <ClientShell>{children}</ClientShell>

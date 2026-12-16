@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
+import React, { createContext, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -65,10 +65,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     getServerMountedSnapshot,
   );
 
-  // Keep the root HTML element class synchronized with the active theme.
-  useEffect(() => {
+  // Keep the root HTML element class synchronized with the active theme before paint.
+  useLayoutEffect(() => {
+    if (!mounted) return;
     document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
+  }, [theme, mounted]);
 
   const toggleTheme = () => {
     const nextTheme: Theme = theme === 'light' ? 'dark' : 'light';
