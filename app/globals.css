@@ -1,16 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Classic Spider-Man Red-Blue Theme (Mode Terang) */
   --background: #0B1120;
   --foreground: #FFFFFF;
+
+  /* Choukii Pixel Spider — Classic Suit */
+  --spider-body: #E11D48;
+  --spider-shade: #9F1239;
+  --spider-leg: #3B82F6;
+  --spider-eye: #F8FAFC;
+  --spider-pupil: #0B1120;
+  --spider-thread: rgba(226, 232, 240, 0.55);
+  --spider-glow: rgba(225, 29, 72, 0.55);
+  --spider-bubble-bg: #F8FAFC;
+  --spider-bubble-fg: #0B1120;
+  --spider-bubble-edge: #E11D48;
 }
 
 /* Symbiote Black & Silver Theme (Mode Gelap) */
 .dark {
   --background: #050508;
   --foreground: #FFFFFF;
+
+  /* Choukii Pixel Spider — Symbiote */
+  --spider-body: #E7E9EF;
+  --spider-shade: #71717A;
+  --spider-leg: #A1A1AA;
+  --spider-eye: #050508;
+  --spider-pupil: #F8FAFC;
+  --spider-thread: rgba(231, 233, 239, 0.45);
+  --spider-glow: rgba(231, 233, 239, 0.35);
+  --spider-bubble-bg: #0B0B10;
+  --spider-bubble-fg: #E7E9EF;
+  --spider-bubble-edge: #E7E9EF;
 }
 
 html, body {
@@ -119,6 +144,201 @@ html, body {
   filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.9));
 }
 
+/* =========================================================
+   Choukii — Interactive Pixel Spider & Peek Card Styles
+   ========================================================= */
+.spx-svg {
+  display: block;
+  filter: drop-shadow(0 0 6px var(--spider-glow));
+  transition: filter 0.45s ease;
+}
+
+.spx-svg rect {
+  transition: fill 0.45s ease;
+}
+
+.spx-body {
+  fill: var(--spider-body);
+}
+
+.spx-shade {
+  fill: var(--spider-shade);
+}
+
+.spx-leg {
+  fill: var(--spider-leg);
+}
+
+.spx-eye {
+  fill: var(--spider-eye);
+}
+
+.spx-pupil {
+  fill: var(--spider-pupil);
+}
+
+.spx-legs-a {
+  opacity: 1;
+}
+
+.spx-legs-b {
+  opacity: 0;
+}
+
+@keyframes spxLegsSlowA {
+  0% { opacity: 1; }
+  93% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes spxLegsSlowB {
+  0% { opacity: 0; }
+  93% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes spxLegsFastA {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes spxLegsFastB {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+[data-legs="slow"] .spx-legs-a {
+  animation: spxLegsSlowA 3.2s steps(1, end) infinite;
+}
+
+[data-legs="slow"] .spx-legs-b {
+  animation: spxLegsSlowB 3.2s steps(1, end) infinite;
+}
+
+[data-legs="fast"] .spx-legs-a {
+  animation: spxLegsFastA 0.24s steps(1, end) infinite;
+}
+
+[data-legs="fast"] .spx-legs-b {
+  animation: spxLegsFastB 0.24s steps(1, end) infinite;
+}
+
+[data-legs="still"] .spx-legs-a {
+  animation: none;
+  opacity: 1;
+}
+
+[data-legs="still"] .spx-legs-b {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes spiderSenseTingle {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  25% { transform: translateX(calc(-50% - 1.5px)) translateY(-1px); }
+  75% { transform: translateX(calc(-50% + 1.5px)) translateY(1px); }
+}
+
+.spider-sense {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.spider-sense[data-sense="true"] {
+  opacity: 1;
+  animation: spiderSenseTingle 0.18s steps(2, end) infinite;
+}
+
+@keyframes spiderSuitSwap {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.16);
+    filter: brightness(2.4) drop-shadow(0 0 14px var(--spider-glow));
+  }
+  55% {
+    transform: scale(0.72);
+    filter: brightness(1.5);
+  }
+  80% {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.spider-suit-swap {
+  animation: spiderSuitSwap 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes spiderZzzFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.85);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -10px) scale(1.05);
+  }
+}
+
+.spider-zzz {
+  animation: spiderZzzFloat 2.2s ease-out infinite;
+}
+
+.spider-bubble {
+  background-color: var(--spider-bubble-bg);
+  color: var(--spider-bubble-fg);
+  border: 2px solid var(--spider-bubble-edge);
+  box-shadow: 4px 4px 0 var(--spider-bubble-edge);
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.spider-bubble[data-open="true"] {
+  opacity: 1;
+}
+
+/* Peek Card Spider */
+.peek-spider-inner {
+  transform: translateY(100%);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.peek-card:hover .peek-spider-inner,
+.peek-card:focus-within .peek-spider-inner,
+.peek-card[data-peek="true"] .peek-spider-inner {
+  transform: translateY(0);
+}
+
+@keyframes peekPupilsGlance {
+  0%, 15%, 100% { transform: translate(0px, 0px); }
+  25%, 42% { transform: translate(-1px, 0px); }
+  52%, 68% { transform: translate(1px, 0px); }
+  78%, 92% { transform: translate(0px, 1px); }
+}
+
+.peek-card:hover .peek-spider .spx-pupils,
+.peek-card:focus-within .peek-spider .spx-pupils,
+.peek-card[data-peek="true"] .peek-spider .spx-pupils {
+  animation: peekPupilsGlance 3.4s steps(1, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -127,8 +347,28 @@ html, body {
   .animate-spiderman-hero,
   .animate-terminal-pulse,
   .animate-web-flicker,
-  .click-ripple {
+  .click-ripple,
+  .spx-legs-a,
+  .spx-legs-b,
+  .spider-sense[data-sense="true"],
+  .spider-suit-swap,
+  .spider-zzz,
+  .peek-card:hover .peek-spider .spx-pupils,
+  .peek-card:focus-within .peek-spider .spx-pupils,
+  .peek-card[data-peek="true"] .peek-spider .spx-pupils {
     animation: none !important;
+  }
+
+  .spx-legs-a {
+    opacity: 1 !important;
+  }
+
+  .spx-legs-b {
+    opacity: 0 !important;
+  }
+
+  .peek-spider-inner {
+    transition: none !important;
   }
 
   .click-ripple {

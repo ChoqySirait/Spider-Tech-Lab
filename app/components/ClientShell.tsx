@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SpiderTerminal from './SpiderTerminal';
+import SpiderBuddy from './spider/SpiderBuddy';
 import Footer from './Footer';
 import BackToTop from './BackToTop';
 import { useTheme } from '../context/ThemeContext';
@@ -279,6 +280,9 @@ export default function ClientShell({ children }: { children: React.ReactNode })
 
       {/* Back to Top */}
       <BackToTop />
+
+      {/* Interactive Pixel Spider Mascot */}
+      <SpiderBuddy />
 
       {/* Terminal */}
       <SpiderTerminal isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
