@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SpiderTerminal from './SpiderTerminal';
@@ -15,6 +15,34 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const { theme, toggleTheme, mounted } = useTheme();
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsTerminalOpen((prev) => !prev);
+        return;
+      }
+
+      if (event.key === '`' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        const target = event.target as HTMLElement | null;
+        const tag = target?.tagName;
+        const isEditable =
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          Boolean(target?.isContentEditable);
+
+        if (isEditable) return;
+
+        event.preventDefault();
+        setIsTerminalOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const navItems = [
     { name: 'HOME', path: '/' },
@@ -100,9 +128,10 @@ export default function ClientShell({ children }: { children: React.ReactNode })
               type="button"
               onClick={() => setIsTerminalOpen(true)}
               aria-label="Open Peter's Tech Lab Terminal"
+              aria-keyshortcuts="Control+K Meta+K"
               data-spider-say={SPIDER_HINTS.terminal}
               className="ml-2 bg-slate-950 hover:bg-rose-600 dark:hover:bg-slate-800 text-rose-400 dark:text-slate-300 hover:text-white font-mono text-xs font-extrabold px-3.5 py-2 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-1.5 border border-rose-900/50 dark:border-slate-800 cursor-pointer animate-terminal-pulse"
-              title="Open Peter's Tech Lab Terminal"
+              title="Open Peter's Tech Lab Terminal (Ctrl + K)"
             >
               <span aria-hidden="true">[&gt;_]</span>
             </button>

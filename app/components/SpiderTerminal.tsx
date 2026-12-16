@@ -51,6 +51,7 @@ const QUICK_COMMANDS = ['whoami', 'skills', 'projects', 'experience', 'resume', 
 const INITIAL_HISTORY: TerminalEntry[] = [
   { output: 'Welcome to Spider-Tech Lab.' },
   { output: 'Explore my profile, projects, skills, and experience using the available commands.' },
+  { output: 'Tip: press Ctrl + K (⌘ + K on Mac) anytime to open or close this console.' },
 ];
 
 export default function SpiderTerminal({ isOpen, onClose }: SpiderTerminalProps) {
