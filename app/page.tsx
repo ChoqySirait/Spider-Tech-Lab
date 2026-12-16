@@ -7,6 +7,7 @@ import SpiderImage from './components/SpiderImage';
 import SectionBadge from './components/SectionBadge';
 import PeekCard from './components/spider/PeekCard';
 import { CURRENT_FOCUS_ITEMS } from '@/data/about';
+import { SPIDER_HINTS } from '@/lib/spiderBuddy';
 import {
   CV_PDF_PATH,
   EMAIL_COMPOSE_URL,
@@ -73,6 +74,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 <Link
                   href="/portfolio"
+                  data-spider-say={SPIDER_HINTS.exploreProjects}
                   className="w-full sm:w-auto bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg shadow-rose-600/50 hover:shadow-rose-500/80 border border-rose-400/40 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                 >
                   EXPLORE PROJECTS
@@ -81,6 +83,7 @@ export default function HomePage() {
                 <a
                   href={CV_PDF_PATH}
                   download
+                  data-spider-say={SPIDER_HINTS.downloadCv}
                   className="w-full sm:w-auto bg-[#0E1628] dark:bg-[#09090E] hover:bg-slate-800 border-2 border-rose-500/60 dark:border-slate-700 hover:border-blue-400 text-white font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 text-center shadow-lg shadow-blue-950/50 dark:shadow-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                 >
                   <span>DOWNLOAD CV</span>
@@ -91,6 +94,7 @@ export default function HomePage() {
                   href={createWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-spider-say={SPIDER_HINTS.contact}
                   className="w-full sm:w-auto bg-[#0E1628] dark:bg-[#09090E] hover:bg-slate-800 border-2 border-blue-500/50 dark:border-slate-700 hover:border-rose-400 text-white font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95 text-center shadow-lg shadow-blue-950/50 dark:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
                   CONTACT ME

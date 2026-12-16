@@ -6,6 +6,7 @@ import TypewriterTitle from '../components/TypewriterTitle';
 import SectionBadge from '../components/SectionBadge';
 import { EXPERIENCES } from '@/data/experiences';
 import { CV_PDF_PATH } from '@/lib/contact';
+import { SPIDER_HINTS } from '@/lib/spiderBuddy';
 
 export default function ResumePage() {
   return (
@@ -26,6 +27,7 @@ export default function ResumePage() {
           <a
             href={CV_PDF_PATH}
             download
+            data-spider-say={SPIDER_HINTS.downloadCv}
             className="w-full sm:w-auto self-start md:self-auto bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 dark:from-slate-800 dark:via-slate-800 dark:to-slate-900 dark:hover:from-slate-700 dark:hover:to-slate-800 text-white font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg shadow-rose-600/40 dark:shadow-none border border-rose-400/40 dark:border-slate-700 hover:-translate-y-0.5 active:scale-95 inline-flex items-center justify-center gap-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <span>Download Full CV</span>

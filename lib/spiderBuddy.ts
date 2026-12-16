@@ -115,3 +115,13 @@ export const FLEE_LINES: readonly string[] = [
 ];
 
 export const BOTTOM_LINE = "You made it to the bottom! Let's build something together →";
+
+export const SPIDER_HINTS = {
+  exploreProjects: 'Check out the projects — SecurAI and SIFITE are my favorites!',
+  downloadCv: 'Grab the full CV PDF right here — freshly pressed!',
+  contact: 'Got an idea or role? Reach out and say hi to Choqy!',
+  terminal: 'Psst… open the terminal or press Ctrl + K for spider commands!',
+  projectDetails: 'Click to inspect the architecture, impact, and links!',
+  whatsapp: 'Straight to WhatsApp — Choqy usually replies within 24 hours!',
+  copyEmail: 'One click to copy the email straight to your clipboard!',
+} as const;

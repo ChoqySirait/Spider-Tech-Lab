@@ -8,6 +8,7 @@ import SpiderBuddy from './spider/SpiderBuddy';
 import Footer from './Footer';
 import BackToTop from './BackToTop';
 import { useTheme } from '../context/ThemeContext';
+import { SPIDER_HINTS } from '@/lib/spiderBuddy';
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -99,6 +100,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
               type="button"
               onClick={() => setIsTerminalOpen(true)}
               aria-label="Open Peter's Tech Lab Terminal"
+              data-spider-say={SPIDER_HINTS.terminal}
               className="ml-2 bg-slate-950 hover:bg-rose-600 dark:hover:bg-slate-800 text-rose-400 dark:text-slate-300 hover:text-white font-mono text-xs font-extrabold px-3.5 py-2 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-1.5 border border-rose-900/50 dark:border-slate-800 cursor-pointer animate-terminal-pulse"
               title="Open Peter's Tech Lab Terminal"
             >

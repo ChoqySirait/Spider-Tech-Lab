@@ -7,6 +7,7 @@ import TypewriterTitle from '../components/TypewriterTitle';
 import SpiderImage from '../components/SpiderImage';
 import SectionBadge from '../components/SectionBadge';
 import { CONTACT_EMAIL, createWhatsAppUrl } from '@/lib/contact';
+import { SPIDER_HINTS } from '@/lib/spiderBuddy';
 
 export default function ContactPage() {
   const email = CONTACT_EMAIL;
@@ -94,6 +95,7 @@ export default function ContactPage() {
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <button
                     type="submit"
+                    data-spider-say={SPIDER_HINTS.whatsapp}
                     className="w-full sm:w-auto bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg shadow-rose-600/50 hover:shadow-rose-500/80 transition-all duration-200 cursor-pointer border border-rose-400/40"
                   >
                     Continue to WhatsApp
@@ -102,6 +104,7 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
+                    data-spider-say={SPIDER_HINTS.copyEmail}
                     className="w-full sm:w-auto bg-[#131D33] dark:bg-slate-900 text-white border-2 border-rose-500/50 dark:border-slate-700 font-black text-xs uppercase tracking-wider px-7 py-4 rounded-xl hover:border-blue-400 transition-all duration-200 cursor-pointer shadow-md"
                   >
                     {copied ? "Copied!" : "Copy Email"}

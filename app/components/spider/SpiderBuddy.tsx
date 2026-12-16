@@ -280,6 +280,8 @@ function SpiderBuddyInner() {
 
   const moodRef = useRef<SpiderMood>('idle');
   const bubbleOpenRef = useRef(false);
+  const hintedRef = useRef<Set<string>>(new Set());
+  const lastHintAtRef = useRef<number>(-Infinity);
   const moodTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bubbleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const suitSwapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -480,6 +482,21 @@ function SpiderBuddyInner() {
 
     writeTransforms();
 
+    const onHint = (e: Event) => {
+      const target = (e.target as Element | null)?.closest<HTMLElement>('[data-spider-say]');
+      const text = target?.getAttribute('data-spider-say')?.trim();
+      if (!text || bubbleOpenRef.current || hintedRef.current.has(text)) return;
+
+      const now = performance.now();
+      if (now - lastHintAtRef.current < 6000) return;
+
+      hintedRef.current.add(text);
+      lastHintAtRef.current = now;
+      wakeUp(false);
+      flashMood('happy', 900);
+      say(text);
+    };
+
     if (prefersReducedMotion) {
       if (buttonRef.current) {
         buttonRef.current.dataset.legs = 'still';
@@ -511,9 +528,13 @@ function SpiderBuddyInner() {
 
       window.addEventListener('resize', handleResizeReduced, { passive: true });
       window.addEventListener('scroll', handleScrollReduced, { passive: true });
+      document.addEventListener('pointerover', onHint, { passive: true });
+      document.addEventListener('focusin', onHint);
       return () => {
         window.removeEventListener('resize', handleResizeReduced);
         window.removeEventListener('scroll', handleScrollReduced);
+        document.removeEventListener('pointerover', onHint);
+        document.removeEventListener('focusin', onHint);
       };
     }
 
@@ -566,6 +587,8 @@ function SpiderBuddyInner() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', handleGlobalKey, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
+    document.addEventListener('pointerover', onHint, { passive: true });
+    document.addEventListener('focusin', onHint);
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -755,6 +778,8 @@ function SpiderBuddyInner() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleGlobalKey);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('pointerover', onHint);
+      document.removeEventListener('focusin', onHint);
     };
   }, [
     finePointer,

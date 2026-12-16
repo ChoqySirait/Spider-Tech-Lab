@@ -7,6 +7,7 @@ import TiltCard from '../components/TiltCard';
 import TypewriterTitle from '../components/TypewriterTitle';
 import type { ProjectCategoryFilter, ProjectItem } from '@/types/portfolio';
 import { PORTFOLIO_PROJECTS, PROJECT_CATEGORIES } from '@/data/projects';
+import { SPIDER_HINTS } from '@/lib/spiderBuddy';
 
 export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -178,6 +179,7 @@ export default function PortfolioPage() {
                 <button
                   type="button"
                   onClick={(e) => openProjectModal(project, e.currentTarget)}
+                  data-spider-say={SPIDER_HINTS.projectDetails}
                   className="w-full mt-4 bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-rose-600/40 hover:shadow-rose-500/70 border border-rose-400/30 transition-all duration-200 active:scale-95 cursor-pointer"
                 >
                   View Details
