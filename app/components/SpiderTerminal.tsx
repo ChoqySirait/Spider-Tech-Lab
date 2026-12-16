@@ -14,6 +14,7 @@ import {
 } from '@/lib/contact';
 import { useTheme } from '../context/ThemeContext';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
+import { SPIDER_NAME, sendSpider, setSpiderVisible } from '@/lib/spiderBuddy';
 
 interface SpiderTerminalProps {
   isOpen: boolean;
@@ -37,6 +38,10 @@ const COMMAND_LIST: Array<{ name: string; summary: string }> = [
   { name: 'github', summary: 'Open my GitHub profile.' },
   { name: 'theme', summary: 'Check the current theme.' },
   { name: 'theme toggle', summary: 'Switch between Classic Suit and Symbiote themes.' },
+  { name: 'spider', summary: `Say hi to ${SPIDER_NAME} outside the terminal.` },
+  { name: 'spider spin', summary: `Make ${SPIDER_NAME} spin wildly.` },
+  { name: 'spider hide', summary: `Hide ${SPIDER_NAME} (saved across reloads).` },
+  { name: 'spider show', summary: `Bring ${SPIDER_NAME} back.` },
   { name: 'clear', summary: 'Clear terminal output and session history.' },
   { name: 'exit', summary: 'Close this console.' },
 ];
@@ -328,6 +333,33 @@ export default function SpiderTerminal({ isOpen, onClose }: SpiderTerminalProps)
         response = `Switched theme to ${formatThemeLabel(nextTheme)}.`;
         break;
       }
+
+      case 'spider':
+      case 'spider hi':
+        setSpiderVisible(true);
+        window.setTimeout(() => {
+          sendSpider({ type: 'say', text: 'Hello from outside the terminal! 👋' });
+        }, 60);
+        response = `${SPIDER_NAME} says hello from outside the terminal! 👋`;
+        break;
+
+      case 'spider spin':
+        setSpiderVisible(true);
+        window.setTimeout(() => {
+          sendSpider({ type: 'spin' });
+        }, 60);
+        response = `Sent ${SPIDER_NAME} into a wild spin! 😵‍💫`;
+        break;
+
+      case 'spider hide':
+        setSpiderVisible(false);
+        response = `${SPIDER_NAME} tucked away into the shadows. Type "spider show" to bring them back.`;
+        break;
+
+      case 'spider show':
+        setSpiderVisible(true);
+        response = `${SPIDER_NAME} dropped back in! 🕷️`;
+        break;
 
       default:
         response = `Command not found: "${cmd}". Type "help" to see available commands.`;
