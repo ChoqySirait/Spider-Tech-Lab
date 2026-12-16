@@ -96,6 +96,114 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
+interface SafeRange {
+  min: number;
+  max: number;
+}
+
+interface SafeLayout {
+  ranges: SafeRange[];
+  hasGutters: boolean;
+  minX: number;
+  maxX: number;
+}
+
+function getSafeLayout(vw: number, spriteW: number, isMobile: boolean): SafeLayout {
+  const margin = spriteW / 2 + (isMobile ? 8 : 16);
+  const minX = margin;
+  const maxX = Math.max(margin, vw - margin);
+  const pad = spriteW / 2 + 10;
+
+  const mainEl =
+    document.querySelector<HTMLElement>('#main-content main') ??
+    document.querySelector<HTMLElement>('main');
+
+  const ranges: SafeRange[] = [];
+
+  if (mainEl) {
+    const rect = mainEl.getBoundingClientRect();
+    const styles = window.getComputedStyle(mainEl);
+    const padLeft = parseFloat(styles.paddingLeft) || 0;
+    const padRight = parseFloat(styles.paddingRight) || 0;
+    const contentLeft = rect.left + padLeft;
+    const contentRight = rect.right - padRight;
+
+    const leftMax = contentLeft - pad;
+    if (leftMax >= minX) {
+      ranges.push({ min: minX, max: Math.min(maxX, leftMax) });
+    }
+
+    const rightMin = contentRight + pad;
+    if (rightMin <= maxX) {
+      ranges.push({ min: Math.max(minX, rightMin), max: maxX });
+    }
+  }
+
+  if (ranges.length > 0) {
+    return { ranges, hasGutters: true, minX, maxX };
+  }
+
+  return {
+    ranges: [
+      { min: minX, max: minX },
+      { min: maxX, max: maxX },
+    ],
+    hasGutters: false,
+    minX,
+    maxX,
+  };
+}
+
+function nearestSafeX(x: number, layout: SafeLayout): number {
+  let best = clamp(x, layout.minX, layout.maxX);
+  let bestDist = Infinity;
+
+  for (const r of layout.ranges) {
+    const candidate = clamp(x, r.min, r.max);
+    const dist = Math.abs(candidate - x);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = candidate;
+    }
+  }
+
+  return best;
+}
+
+function pickSafeTarget(
+  currentX: number,
+  layout: SafeLayout,
+  preferOpposite = false,
+): number {
+  const { ranges } = layout;
+  if (ranges.length === 0) return layout.maxX;
+
+  let pool = ranges;
+  if (ranges.length > 1) {
+    const currentIndex = ranges.findIndex(
+      (r) => currentX >= r.min - 4 && currentX <= r.max + 4,
+    );
+    if (preferOpposite && currentIndex !== -1) {
+      pool = ranges.filter((_, idx) => idx !== currentIndex);
+    } else if (currentIndex !== -1 && Math.random() < 0.78) {
+      pool = ranges.filter((_, idx) => idx !== currentIndex);
+    }
+  }
+
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const span = chosen.max - chosen.min;
+  if (span <= 2) return chosen.min;
+
+  for (let i = 0; i < 8; i += 1) {
+    const candidate = chosen.min + Math.random() * span;
+    if (Math.abs(candidate - currentX) >= Math.min(24, span * 0.5)) {
+      return candidate;
+    }
+  }
+
+  return chosen.min + Math.random() * span;
+}
+
 function createInitialPhysics(): PhysicsState {
   return {
     theta: 0,
@@ -288,16 +396,10 @@ function SpiderBuddyInner() {
 
     if (s.pokeTimes.length >= 3 && !prefersReducedMotion) {
       s.pokeTimes = [];
-      const vw = window.innerWidth;
-      const margin = spriteW / 2 + (isMobile ? 10 : 24);
-      const span = Math.max(10, vw * 0.14);
-      const target =
-        s.anchorX > vw / 2
-          ? margin + Math.random() * span
-          : vw - margin - Math.random() * span;
-      s.anchorTarget = clamp(target, margin, Math.max(margin, vw - margin));
+      const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
+      s.anchorTarget = pickSafeTarget(s.anchorX, layout, true);
       s.maxSpeed = 620;
-      s.nextRoam = now + 10000 + Math.random() * 5000;
+      s.nextRoam = now + 8000 + Math.random() * 4000;
 
       const line = FLEE_LINES[s.fleeIndex % FLEE_LINES.length];
       s.fleeIndex += 1;
@@ -327,35 +429,38 @@ function SpiderBuddyInner() {
     const s = physRef.current;
     if (!s) return;
 
-    const margin = spriteW / 2 + (isMobile ? 10 : 24);
-    const baseLen = isMobile ? 92 : 104;
+    const baseLen = isMobile ? 82 : 104;
     const scrollFactor = isMobile ? 0.36 : 0.42;
 
     const computeScrollTarget = () => {
       const vh = window.innerHeight;
+      const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
       const progress = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
+      const target = layout.hasGutters
+        ? baseLen + progress * vh * scrollFactor
+        : 82;
       return {
         progress,
         maxScroll,
-        target: baseLen + progress * vh * scrollFactor,
+        target,
       };
     };
 
     const nowInit = performance.now();
-    const initVw = window.innerWidth;
+    const initLayout = getSafeLayout(window.innerWidth, spriteW, isMobile);
     if (s.anchorX === 0) {
-      s.anchorX = Math.max(margin, initVw - margin);
+      s.anchorX = nearestSafeX(initLayout.maxX, initLayout);
       s.anchorTarget = s.anchorX;
     } else {
-      s.anchorX = clamp(s.anchorX, margin, Math.max(margin, initVw - margin));
-      s.anchorTarget = clamp(s.anchorTarget, margin, Math.max(margin, initVw - margin));
+      s.anchorX = nearestSafeX(s.anchorX, initLayout);
+      s.anchorTarget = nearestSafeX(s.anchorTarget, initLayout);
     }
 
     const initScroll = computeScrollTarget();
-    s.targetLen = prefersReducedMotion ? baseLen : initScroll.target;
+    s.targetLen = prefersReducedMotion ? (initLayout.hasGutters ? baseLen : 82) : initScroll.target;
     if (prefersReducedMotion) {
-      s.len = baseLen;
+      s.len = s.targetLen;
       s.lenV = 0;
       s.theta = 0;
       s.omega = 0;
@@ -365,7 +470,7 @@ function SpiderBuddyInner() {
     }
     s.lastScrollY = window.scrollY;
     s.lastActivity = nowInit;
-    s.nextRoam = nowInit + 8000 + Math.random() * 7000;
+    s.nextRoam = nowInit + 6000 + Math.random() * 4500;
 
     const writeTransforms = () => {
       const R = s.len + spriteH / 2;
@@ -400,9 +505,11 @@ function SpiderBuddyInner() {
       }
 
       const handleResizeReduced = () => {
-        const vw = window.innerWidth;
-        s.anchorX = Math.max(margin, vw - margin);
+        const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
+        s.anchorX = nearestSafeX(layout.maxX, layout);
         s.anchorTarget = s.anchorX;
+        s.len = layout.hasGutters ? baseLen : 82;
+        s.targetLen = s.len;
         writeTransforms();
         if (bubbleOpenRef.current) positionBubbleNow();
       };
@@ -483,10 +590,9 @@ function SpiderBuddyInner() {
     };
 
     const handleResize = () => {
-      const vw = window.innerWidth;
-      const maxX = Math.max(margin, vw - margin);
-      s.anchorX = clamp(s.anchorX, margin, maxX);
-      s.anchorTarget = clamp(s.anchorTarget, margin, maxX);
+      const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
+      s.anchorX = nearestSafeX(s.anchorX, layout);
+      s.anchorTarget = nearestSafeX(s.anchorTarget, layout);
       s.targetLen = computeScrollTarget().target;
     };
 
@@ -506,35 +612,15 @@ function SpiderBuddyInner() {
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const margin = spriteW / 2 + (isMobile ? 8 : 16);
       const maxAnchorX = Math.max(margin, vw - margin);
 
-      // 1. Roaming scheduler
+      // 1. Roaming scheduler (safe gutters only)
       if (!s.sleeping && !s.dragging && now >= s.nextRoam) {
-        const span = maxAnchorX - margin;
-        const minDelta = vw * 0.25;
-        let candidate = s.anchorX;
-
-        if (span >= minDelta) {
-          for (let attempt = 0; attempt < 20; attempt += 1) {
-            const pick = margin + Math.random() * span;
-            if (Math.abs(pick - s.anchorX) >= minDelta) {
-              candidate = pick;
-              break;
-            }
-          }
-          if (Math.abs(candidate - s.anchorX) < minDelta) {
-            candidate =
-              s.anchorX - margin > maxAnchorX - s.anchorX
-                ? margin + Math.random() * Math.max(10, s.anchorX - minDelta - margin)
-                : Math.min(maxAnchorX, s.anchorX + minDelta + Math.random() * Math.max(10, maxAnchorX - s.anchorX - minDelta));
-          }
-        } else if (span > 10) {
-          candidate = s.anchorX > vw / 2 ? margin : maxAnchorX;
-        }
-
-        s.anchorTarget = clamp(candidate, margin, maxAnchorX);
+        const layout = getSafeLayout(vw, spriteW, isMobile);
+        s.anchorTarget = pickSafeTarget(s.anchorX, layout);
         s.maxSpeed = 240;
-        s.nextRoam = now + 8000 + Math.random() * 7000;
+        s.nextRoam = now + 6000 + Math.random() * 4500;
       }
 
       // Anchor kinematics (accel limited ±1400 px/s², speed limited by maxSpeed)
@@ -581,7 +667,7 @@ function SpiderBuddyInner() {
         s.omega += alpha * dt;
         s.theta += s.omega * dt;
 
-        const desiredLen = walking ? s.targetLen * 0.55 : s.targetLen;
+        const desiredLen = walking ? Math.min(s.targetLen * 0.55, 58) : s.targetLen;
         const lenAcc = 90 * (desiredLen - s.len) - 9 * s.lenV;
         s.lenV += lenAcc * dt;
         s.len = Math.max(10, s.len + s.lenV * dt);
@@ -789,11 +875,16 @@ function SpiderBuddyInner() {
     };
   }, [prefersReducedMotion, setMoodSafe]);
 
-  // Route greeting (once per route per session, 1.1s after navigation)
+  // Route greeting & safe-zone re-alignment on navigation
   useEffect(() => {
     const s = physRef.current;
     if (s) {
       s.bottomSaid = false;
+      const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
+      s.anchorTarget = nearestSafeX(s.anchorTarget, layout);
+      if (prefersReducedMotion) {
+        s.anchorX = s.anchorTarget;
+      }
     }
 
     const greeting = ROUTE_GREETINGS[pathname];
@@ -805,7 +896,7 @@ function SpiderBuddyInner() {
     }, 1100);
 
     return () => clearTimeout(timer);
-  }, [pathname, say]);
+  }, [isMobile, pathname, prefersReducedMotion, say, spriteW]);
 
   // Theme change reaction (skip initial render)
   useEffect(() => {
@@ -949,9 +1040,8 @@ function SpiderBuddyInner() {
         s.justDragged = false;
       }, 120);
 
-      const margin = spriteW / 2 + (isMobile ? 10 : 24);
-      const maxX = Math.max(margin, window.innerWidth - margin);
-      s.anchorTarget = clamp(e.clientX, margin, maxX);
+      const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
+      s.anchorTarget = nearestSafeX(e.clientX, layout);
       s.maxSpeed = 240;
       s.nextRoam = performance.now() + 22000;
 
