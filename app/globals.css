@@ -352,6 +352,21 @@ html, body {
   animation: timelineNodePulse 2.4s ease-in-out infinite;
 }
 
+/* 404 Hanging Choukii Sway */
+@keyframes lostSpiderSway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.lost-spider {
+  transform-origin: 50% 0;
+  animation: lostSpiderSway 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -362,6 +377,7 @@ html, body {
   .animate-web-flicker,
   .project-card-in,
   .timeline-node-live,
+  .lost-spider,
   .spx-legs-a,
   .spx-legs-b,
   .spider-sense[data-sense="true"],
