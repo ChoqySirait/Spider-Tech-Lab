@@ -9,11 +9,11 @@ import { ABOUT_PROFILE, TECH_STACKS } from '@/data/about';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait, an Information Systems student at Institut Teknologi Del.',
+    'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait, an Information Systems student at Del Institute of Technology.',
   openGraph: {
     title: 'About | Choqy Pananda Sirait',
     description:
-      'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait at Institut Teknologi Del.',
+      'Academic background, technical skills, and coursework focus of Choqy Pananda Sirait at Del Institute of Technology.',
   },
 };
 

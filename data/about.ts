@@ -9,7 +9,7 @@ export const ABOUT_PROFILE: AboutProfile = {
   institutionName: 'Del Institute of Technology (IT Del)',
   educationSuffix:
     ' interested in web application development, system analysis, and relational database design.',
-  bio: 'I am currently in my 5th semester (GPA: 3.42 / 4.00), practicing how to turn system requirements (SyRS) and data models (ERD, DFD) into working web applications with REST APIs and SQL databases.',
+  bio: 'I am currently in my 5th semester, practicing how to turn system requirements (SyRS) and data models (ERD, DFD) into working web applications with REST APIs and SQL databases.',
   actions: {
     primary: {
       label: 'View Portfolio',

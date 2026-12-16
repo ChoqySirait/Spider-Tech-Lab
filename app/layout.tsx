@@ -5,7 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 
 const SITE_TITLE = 'Choqy Pananda Sirait | Portfolio';
 const SITE_DESCRIPTION =
-  'Personal portfolio of Choqy Pananda Sirait, an Information Systems student at Institut Teknologi Del, featuring web and software projects, coursework, and campus experience.';
+  'Personal portfolio of Choqy Pananda Sirait, an Information Systems student at Del Institute of Technology, featuring web and software projects, coursework, and campus experience.';
 
 export const metadata: Metadata = {
   title: {
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     'Spider-Tech Lab',
     'Portfolio',
     'Information Systems',
+    'Del Institute of Technology',
     'Institut Teknologi Del',
     'Next.js',
     'Software Development',

@@ -41,7 +41,7 @@ export default function HomePage() {
                 </div>
               </h1>
               <p className="text-xs sm:text-sm font-black uppercase tracking-wider text-rose-300 dark:text-slate-300 font-mono mb-3">
-                Information Systems Student · Institut Teknologi Del
+                Information Systems Student · Del Institute of Technology
               </p>
             </ScrollReveal>
 
@@ -50,7 +50,7 @@ export default function HomePage() {
                 Interested in software development, web technologies, and cybersecurity.
               </p>
               <p className="text-slate-200 text-xs sm:text-sm font-bold leading-relaxed mb-4 max-w-xl">
-                I am an Information Systems student at Institut Teknologi Del. I enjoy learning how applications are designed and developed, working with databases, and exploring different areas of technology through coursework and personal projects.
+                I am an Information Systems student at Del Institute of Technology. I enjoy learning how applications are designed and developed, working with databases, and exploring different areas of technology through coursework and personal projects.
               </p>
             </ScrollReveal>
 

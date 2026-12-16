@@ -14,50 +14,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl: "https://www.dicoding.com/certificates/1OP8R6R6VZQK",
   },
   {
-    id: 2,
-    title: "Advanced SQL & Database Security",
-    issuer: "Del Institute of Technology (Academic Lab)",
-    date: "Sep 2026",
-    credentialId: "ITDEL-SQL-2026",
-    description:
-      "Demonstrated advanced mastery in SQL Server triggers, stored procedures, JSON snapshots, and transactional database integrity.",
-    skills: [
-      "SQL Server",
-      "Database Triggers",
-      "Stored Procedures",
-      "Data Security",
-    ],
-  },
-  {
-    id: 3,
-    title: "Network Packet Inspection & Analysis",
-    issuer: "Cybersecurity Practical Course",
-    date: "May 2026",
-    credentialId: "CYBER-WIRE-2026",
-    description:
-      "Hands-on analysis of network traffic, HTTP/TCP protocol inspection, malware traffic triage, and Wireshark forensic packet capturing.",
-    skills: [
-      "Wireshark",
-      "Packet Analysis",
-      "HTTP/TCP Protocols",
-      "Traffic Forensics",
-    ],
-  },
-  {
     id: 4,
     title: "Student Leadership Program",
-    issuer: "Institut Teknologi Del",
+    issuer: "Del Institute of Technology",
     date: "Oct 2026",
     credentialId: "078.04/ITDel/WR1/Adm/X/26",
     image: "/Sertifikatasuh.jpeg",
     description:
-      "A certificate of appreciation for participation in the Student Leadership Program at Institut Teknologi Del, Academic Year 2025/2026.",
+      "A certificate of appreciation for participation in the Student Leadership Program at Del Institute of Technology, Academic Year 2025/2026.",
     skills: ["Leadership", "Communication", "Adaptability"],
   },
   {
     id: 5,
     title: "Artificial Intelligence & Christian Faith Seminar",
-    issuer: "Institut Teknologi Del & PT Epsindo Prima Solusi",
+    issuer: "Del Institute of Technology & PT Epsindo Prima Solusi",
     date: "Nov 2026",
     image: "/Sertifikatepsindo.jpg",
     description:

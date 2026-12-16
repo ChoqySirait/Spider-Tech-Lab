@@ -136,7 +136,7 @@ export default function ContactPage() {
             </div>
             <div>
               <p className="text-[10px] font-black uppercase text-rose-300 font-mono">Location Base</p>
-              <p className="text-xs font-black text-white">IT Del, Sumatera Utara</p>
+              <p className="text-xs font-black text-white">IT Del, North Sumatra</p>
             </div>
           </TiltCard>
 

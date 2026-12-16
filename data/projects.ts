@@ -103,7 +103,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     description:
       "A centralized digital archive management system for FITE, supporting academic and operational documents through role-based access, public document verification, and document retention.",
     fullDetail:
-      "SIFITE is a collaborative web development and application testing course project at Institut Teknologi Del. The system centralizes digital document management for Informatika, Sistem Informasi, and Teknik Elektro. It supports document uploads, role-based access across six user roles, public document verification, document searching, and scheduled retention management. The project was developed collaboratively, with responsibilities shared evenly among team members across coding, documentation, and testing.",
+      "SIFITE is a collaborative web development and application testing course project at Del Institute of Technology. The system centralizes digital document management for the Informatics, Information Systems, and Electrical Engineering study programs. It supports document uploads, role-based access across six user roles, public document verification, document searching, and scheduled retention management. The project was developed collaboratively, with responsibilities shared evenly among team members across coding, documentation, and testing.",
     impact:
       "Provides a centralized approach to managing academic and operational documents, with controlled access, public-document verification, and document retention policies. Automated testing scenarios are documented for important application workflows.",
     image: "/SIFITE.png",
