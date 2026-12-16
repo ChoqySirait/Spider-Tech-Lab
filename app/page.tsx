@@ -5,6 +5,7 @@ import ScrollReveal from './components/ScrollReveal';
 import TypewriterLoop from './components/TypewriterLoop';
 import SpiderImage from './components/SpiderImage';
 import SectionBadge from './components/SectionBadge';
+import PeekCard from './components/spider/PeekCard';
 import { CURRENT_FOCUS_ITEMS } from '@/data/about';
 import {
   CV_PDF_PATH,
@@ -130,7 +131,7 @@ export default function HomePage() {
 
       {/* Current Focus Section */}
       <section aria-labelledby="current-focus-heading" className="py-8 sm:py-10 border-t border-rose-900/30 dark:border-slate-800/80">
-        <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center justify-between gap-4 mb-10">
           <h2 id="current-focus-heading" className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <span>Current Focus</span>
             <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-rose-500 dark:bg-slate-400"></span>
@@ -141,14 +142,15 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {CURRENT_FOCUS_ITEMS.map((item) => (
-            <div
+          {CURRENT_FOCUS_ITEMS.map((item, index) => (
+            <PeekCard
               key={item.title}
+              side={index % 2 === 0 ? 'right' : 'left'}
               className="bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] p-5 rounded-2xl border border-rose-500/40 dark:border-slate-800 shadow-lg"
             >
               <h3 className="text-sm font-black text-white mb-1.5">{item.title}</h3>
               <p className="text-xs font-bold text-slate-300 leading-relaxed">{item.description}</p>
-            </div>
+            </PeekCard>
           ))}
         </div>
       </section>
