@@ -100,7 +100,6 @@ export const POKE_LINES: readonly string[] = [
   'Hey! That tickles! 🕷️',
   'Tip: Open the [>_] terminal and type "spider" to say hi!',
   'Try toggling the suit theme in the navbar — I change outfits too!',
-  'Psst… click any empty space on the page and watch me shoot a web!',
   'Grab me and fling me around! My thread is stronger than it looks.',
   '8 legs, 0 bugs… okay, maybe a few features.',
   'Tip: Type "spider spin" in the [>_] terminal if you want to make me dizzy.',

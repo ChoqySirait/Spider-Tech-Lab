@@ -119,23 +119,6 @@ html, body {
   animation: webFlicker 6s ease-in-out infinite;
 }
 
-/* Ripple Click Effect */
-@keyframes clickRipple {
-  0% { width: 0px; height: 0px; opacity: 0.8; }
-  100% { width: 60px; height: 60px; opacity: 0; }
-}
-
-.click-ripple {
-  position: fixed;
-  border-radius: 50%;
-  border: 2px solid rgba(225, 29, 72, 0.8);
-  background: rgba(225, 29, 72, 0.2);
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  animation: clickRipple 0.5s cubic-bezier(0, 0.2, 0.8, 1) forwards;
-}
-
 .glow-neon-bright {
   transition: all 0.3s ease;
 }
@@ -347,7 +330,6 @@ html, body {
   .animate-spiderman-hero,
   .animate-terminal-pulse,
   .animate-web-flicker,
-  .click-ripple,
   .spx-legs-a,
   .spx-legs-b,
   .spider-sense[data-sense="true"],
@@ -369,9 +351,5 @@ html, body {
 
   .peek-spider-inner {
     transition: none !important;
-  }
-
-  .click-ripple {
-    display: none;
   }
 }

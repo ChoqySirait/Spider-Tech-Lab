@@ -36,12 +36,6 @@ const getFinePointerServerSnapshot = () => true;
 
 const greetedRoutes = new Set<string>();
 
-interface WebShot {
-  start: number;
-  tx: number;
-  ty: number;
-}
-
 interface PhysicsState {
   theta: number;
   omega: number;
@@ -73,7 +67,6 @@ interface PhysicsState {
   dizzy: number;
   lastDodge: number;
   bottomSaid: boolean;
-  web: WebShot | null;
   kick: number;
   lenKick: number;
   cx: number;
@@ -88,9 +81,6 @@ interface PhysicsState {
   lastLegs: string;
   lastSense: boolean;
 }
-
-const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, label, summary, [role="button"], [role="dialog"]';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -236,7 +226,6 @@ function createInitialPhysics(): PhysicsState {
     dizzy: 0,
     lastDodge: 0,
     bottomSaid: false,
-    web: null,
     kick: 0,
     lenKick: 0,
     cx: 0,
@@ -286,8 +275,6 @@ function SpiderBuddyInner() {
   const senseRef = useRef<HTMLSpanElement>(null);
   const pupilsRef = useRef<SVGGElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
-  const webLineRef = useRef<SVGLineElement>(null);
-  const webSplatRef = useRef<SVGGElement>(null);
 
   const physRef = useRef<PhysicsState>(createInitialPhysics());
 
@@ -424,7 +411,7 @@ function SpiderBuddyInner() {
     };
   }, []);
 
-  // Main physics, rAF loop, scroll, pointer, and web-shooting listeners
+  // Main physics, rAF loop, scroll, and pointer listeners
   useEffect(() => {
     const s = physRef.current;
     if (!s) return;
@@ -466,7 +453,6 @@ function SpiderBuddyInner() {
       s.omega = 0;
       s.anchorV = 0;
       s.anchorTarget = s.anchorX;
-      s.web = null;
     }
     s.lastScrollY = window.scrollY;
     s.lastActivity = nowInit;
@@ -568,27 +554,6 @@ function SpiderBuddyInner() {
       wakeUp();
     };
 
-    const handleWindowClick = (e: MouseEvent) => {
-      if (s.justDragged) return;
-      const target = e.target as Element | null;
-      if (!target) return;
-      if (buttonRef.current && buttonRef.current.contains(target)) return;
-      if (target.closest(INTERACTIVE_SELECTOR)) return;
-
-      const selection = window.getSelection();
-      if (selection && selection.toString().trim().length > 0) return;
-
-      wakeUp();
-      s.web = {
-        start: performance.now(),
-        tx: e.clientX,
-        ty: e.clientY,
-      };
-      const dir = e.clientX >= s.cx ? 1 : -1;
-      s.kick += dir * 1.4;
-      s.lenKick += 65;
-    };
-
     const handleResize = () => {
       const layout = getSafeLayout(window.innerWidth, spriteW, isMobile);
       s.anchorX = nearestSafeX(s.anchorX, layout);
@@ -600,7 +565,6 @@ function SpiderBuddyInner() {
     window.addEventListener('pointerdown', handlePointerActivity, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', handleGlobalKey, { passive: true });
-    window.addEventListener('click', handleWindowClick);
     window.addEventListener('resize', handleResize, { passive: true });
 
     let rafId = 0;
@@ -779,41 +743,6 @@ function SpiderBuddyInner() {
         positionBubbleNow();
       }
 
-      // 13. Web shot overlay animation (480ms)
-      const lineEl = webLineRef.current;
-      const splatEl = webSplatRef.current;
-      if (s.web && lineEl && splatEl) {
-        const p = (now - s.web.start) / 480;
-        if (p >= 1) {
-          lineEl.setAttribute('opacity', '0');
-          splatEl.setAttribute('opacity', '0');
-          s.web = null;
-        } else {
-          const shootT = Math.min(1, p / 0.28);
-          const fade = p > 0.55 ? 1 - (p - 0.55) / 0.45 : 1;
-          const x2 = s.cx + (s.web.tx - s.cx) * shootT;
-          const y2 = s.cy + (s.web.ty - s.cy) * shootT;
-
-          lineEl.setAttribute('x1', `${s.cx}`);
-          lineEl.setAttribute('y1', `${s.cy}`);
-          lineEl.setAttribute('x2', `${x2}`);
-          lineEl.setAttribute('y2', `${y2}`);
-          lineEl.setAttribute('opacity', `${fade * 0.9}`);
-
-          if (p >= 0.22) {
-            const splatGrow = Math.min(1, (p - 0.22) / 0.16);
-            const splatScale = 0.4 + 0.6 * splatGrow;
-            splatEl.setAttribute(
-              'transform',
-              `translate(${s.web.tx}, ${s.web.ty}) scale(${splatScale})`,
-            );
-            splatEl.setAttribute('opacity', `${fade * 0.85}`);
-          } else {
-            splatEl.setAttribute('opacity', '0');
-          }
-        }
-      }
-
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -825,7 +754,6 @@ function SpiderBuddyInner() {
       window.removeEventListener('pointerdown', handlePointerActivity);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleGlobalKey);
-      window.removeEventListener('click', handleWindowClick);
       window.removeEventListener('resize', handleResize);
     };
   }, [
@@ -1192,34 +1120,6 @@ function SpiderBuddyInner() {
       >
         {bubbleText}
       </div>
-
-      {/* Web Shooting Overlay */}
-      {!prefersReducedMotion && (
-        <svg
-          aria-hidden="true"
-          className="fixed inset-0 z-30 pointer-events-none w-full h-full overflow-visible"
-        >
-          <line
-            ref={webLineRef}
-            x1={0}
-            y1={0}
-            x2={0}
-            y2={0}
-            stroke="var(--spider-thread)"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            opacity={0}
-          />
-          <g ref={webSplatRef} opacity={0} fill="none" stroke="var(--spider-thread)" strokeWidth={1.2}>
-            <line x1={-16} y1={0} x2={16} y2={0} />
-            <line x1={0} y1={-16} x2={0} y2={16} />
-            <line x1={-11} y1={-11} x2={11} y2={11} />
-            <line x1={-11} y1={11} x2={11} y2={-11} />
-            <polygon points="0,-7 5,-5 7,0 5,5 0,7 -5,5 -7,0 -5,-5" />
-            <polygon points="0,-13 9,-9 13,0 9,9 0,13 -9,9 -13,0 -9,-9" />
-          </g>
-        </svg>
-      )}
     </>
   );
 }
