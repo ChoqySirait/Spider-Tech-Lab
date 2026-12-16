@@ -322,6 +322,22 @@ html, body {
   animation: peekPupilsGlance 3.4s steps(1, end) infinite;
 }
 
+/* Portfolio Card Entrance Animation */
+@keyframes projectCardIn {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.project-card-in {
+  animation: projectCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -330,6 +346,7 @@ html, body {
   .animate-spiderman-hero,
   .animate-terminal-pulse,
   .animate-web-flicker,
+  .project-card-in,
   .spx-legs-a,
   .spx-legs-b,
   .spider-sense[data-sense="true"],

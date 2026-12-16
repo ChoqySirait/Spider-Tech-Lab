@@ -11,7 +11,6 @@ import { PORTFOLIO_PROJECTS, PROJECT_CATEGORIES } from '@/data/projects';
 export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryFilter>('All');
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -63,12 +62,10 @@ export default function PortfolioPage() {
     };
   }, [selectedProject]);
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -380 : 380;
-      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
+  const countFor = (category: ProjectCategoryFilter) =>
+    category === 'All'
+      ? PORTFOLIO_PROJECTS.length
+      : PORTFOLIO_PROJECTS.filter((project) => project.category === category).length;
 
   const filteredProjects = activeCategory === 'All'
     ? PORTFOLIO_PROJECTS
@@ -80,67 +77,70 @@ export default function PortfolioPage() {
 
       {/* Header Section */}
       <ScrollReveal>
-        <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600/20 to-blue-600/20 border border-rose-500/40 px-4 py-1.5 rounded-full mb-3 shadow-md">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-              <span className="text-[11px] font-black uppercase tracking-widest text-rose-300 font-mono">
-               - My Projects
-              </span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight min-h-[50px]">
-              <TypewriterTitle text="Featured Projects" />
-            </h1>
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600/20 to-blue-600/20 border border-rose-500/40 px-4 py-1.5 rounded-full mb-3 shadow-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-rose-300 font-mono">
+              - My Projects
+            </span>
           </div>
 
-          {/* Tombol Swipe Carousel */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <button 
-              onClick={() => scroll('left')}
-              className="w-12 h-12 rounded-2xl bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 hover:border-blue-400 text-white hover:text-rose-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer group"
-              aria-label="Previous Slide"
-            >
-              <svg className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <button 
-              onClick={() => scroll('right')}
-              className="w-12 h-12 rounded-2xl bg-[#0E1628] hover:bg-slate-800 border-2 border-rose-500/60 hover:border-blue-400 text-white hover:text-rose-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer group"
-              aria-label="Next Slide"
-            >
-              <svg className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight min-h-[50px]">
+            <TypewriterTitle text="Featured Projects" />
+          </h1>
         </div>
 
         {/* Filter Kategori */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {PROJECT_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`text-xs font-black px-4 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 text-white border-rose-400 shadow-lg shadow-rose-600/40'
-                  : 'bg-[#0E1628] dark:bg-[#08080D] text-slate-100 border-rose-500/40 dark:border-slate-800 hover:border-blue-400 hover:text-rose-300'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap gap-2 mb-6"
+        >
+          {PROJECT_CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(cat)}
+                className={`inline-flex items-center gap-2 text-xs font-black px-4 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 text-white border-rose-400 shadow-lg shadow-rose-600/40'
+                    : 'bg-[#0E1628] dark:bg-[#08080D] text-slate-100 border-rose-500/40 dark:border-slate-800 hover:border-blue-400 hover:text-rose-300'
+                }`}
+              >
+                <span>{cat}</span>
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-rose-500/15 dark:bg-slate-800 text-rose-300 dark:text-slate-300'
+                  }`}
+                >
+                  {countFor(cat)}
+                </span>
+              </button>
+            );
+          })}
         </div>
+
+        <p className="sr-only" aria-live="polite">
+          Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+        </p>
       </ScrollReveal>
 
-      {/* Carousel Container */}
+      {/* Project Grid */}
       <ScrollReveal delayClass="delay-100">
-        <div 
-          ref={scrollContainerRef}
-          className="flex space-x-6 overflow-x-auto pb-8 pt-2 no-scrollbar snap-x snap-mandatory"
+        <div
+          key={activeCategory}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-8 pt-2"
         >
-          {filteredProjects.map((project) => (
-            <TiltCard 
-              key={project.id} 
-              className="flex-none w-[310px] sm:w-[360px] snap-start bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] backdrop-blur-md rounded-3xl border-2 border-rose-500/50 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group"
+          {filteredProjects.map((project, index) => (
+            <TiltCard
+              key={project.id}
+              style={{ animationDelay: `${index * 70}ms` }}
+              className="project-card-in h-full bg-gradient-to-br from-[#0F172A] via-[#1C0D1B] to-[#0D1527] dark:from-[#08080D] dark:via-[#12121A] dark:to-[#050508] backdrop-blur-md rounded-3xl border-2 border-rose-500/50 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="h-48 w-full overflow-hidden relative bg-slate-900">
@@ -148,7 +148,7 @@ export default function PortfolioPage() {
                     src={project.image}
                     alt={project.title}
                     fill
-                    sizes="(max-width: 640px) 310px, 360px"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider text-rose-300 bg-[#0E1628]/90 border border-rose-500/50 px-3.5 py-1 rounded-full shadow-md font-mono">

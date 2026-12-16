@@ -6,13 +6,14 @@ import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const DEFAULT_TRANSFORM = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
 const HOVER_TRANSITION = 'transform 0.1s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
 const LEAVE_TRANSITION = 'transform 0.6s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
 
-export default function TiltCard({ children, className = '' }: TiltCardProps) {
+export default function TiltCard({ children, className = '', style }: TiltCardProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
@@ -81,6 +82,7 @@ export default function TiltCard({ children, className = '' }: TiltCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
+        ...style,
         transform: DEFAULT_TRANSFORM,
         transition: LEAVE_TRANSITION,
         willChange: 'transform',
